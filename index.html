@@ -1,0 +1,1239 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Framd</title><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Framd">
+<meta name="theme-color" content="#07070a">
+<meta name="description" content="Framd — photo grids, carousels and blurred backgrounds">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><style>:root{--ink:#07070a;--panel:#111216;--panel2:#0c0d10;--raise:#1b1d23;--raise2:#22252c;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#f4f1ea;--mute:#8d8a84;--amber:#ffbe55;--gold-1:#ffd98a;--gold-2:#ffb340;--gold-3:#e8892a;--gold:linear-gradient(135deg,var(--gold-1) 0%,var(--gold-2) 48%,var(--gold-3) 100%);--amber-ink:#1e1200;--danger:#ff6b5e;--glow:0 6px 22px -6px rgba(255,179,64,.55);--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Roboto Mono",monospace;color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html,body{height:100%;margin:0;background:var(--ink);color:var(--text);font:14px/1.4 var(--font);overflow:hidden;user-select:none;-webkit-user-select:none}body{background:radial-gradient(120% 60% at 50% 38%,#15161b 0%,var(--ink) 70%)}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .12s,background .2s,color .2s,box-shadow .2s}button:active:not(:disabled){transform:scale(.96)}button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}header{display:flex;align-items:center;gap:6px;height:62px;padding:0 max(16px,env(safe-area-inset-left,0px));flex:none}.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.brand svg{display:block;filter:drop-shadow(0 4px 12px rgba(255,179,64,.25))}.brand b{font-size:22px;font-weight:800;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 0%,#d9d4ca 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand b i{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:var(--raise);border:1px solid var(--line)}.iconbtn svg{width:19px;height:19px}.iconbtn:disabled{opacity:.28}.export{height:40px;padding:0 18px 0 15px;margin-left:4px;border-radius:20px;background:var(--gold);color:var(--amber-ink);font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:7px;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.45)}.stage{flex:1;min-height:0;display:grid;place-items:center;padding:6px 18px 16px;position:relative}#cv{display:block;touch-action:none;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)}.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(17,18,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);padding:8px 16px;border-radius:20px;font-size:12.5px;color:#cfcac0;white-space:nowrap;pointer-events:none;transition:opacity .3s}.hint.off{opacity:0}.drawer{flex:none;margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:26px;box-shadow:0 -10px 40px -10px rgba(0,0,0,.7);overflow:hidden}.pane{height:150px;overflow-y:auto;overflow-x:hidden;padding:16px 16px 10px}.pane[hidden]{display:none!important}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}.tab{height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.tab[aria-selected=true]{color:var(--gold-2);background:linear-gradient(180deg,rgba(255,190,85,.14),rgba(255,190,85,.04));box-shadow:inset 0 0 0 1px rgba(255,190,85,.22)}.tab svg{width:22px;height:22px}.row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.thumb{flex:none;border-radius:14px;padding:6px;background:var(--raise);border:1px solid var(--line)}.thumb[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold-2),var(--glow);background:var(--raise2)}.thumb canvas{display:block}.gridctl{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--mute);font-size:12.5px;font-weight:600}.step{display:flex;align-items:center;background:var(--raise);border:1px solid var(--line);border-radius:14px}.step button{width:34px;height:34px;font-size:18px;line-height:1;color:var(--gold-2)}.step span{min-width:16px;text-align:center;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}.chip{height:36px;padding:0 13px;white-space:nowrap;border-radius:18px;background:rgba(255,190,85,.12);color:var(--gold-1);border:1px solid rgba(255,190,85,.3);font-weight:700;font-size:12.5px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.act{height:58px;border-radius:16px;background:var(--raise);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;color:var(--text)}.act svg{width:20px;height:20px}.act:disabled{opacity:.28}.act.on{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.act.danger{color:var(--danger);background:rgba(255,107,94,.08);border-color:rgba(255,107,94,.2)}.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;line-height:1.6}.sl{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:10px;height:34px}.sl label{font-size:12.5px;font-weight:600;color:var(--mute)}.sl output{font:600 12px var(--mono);color:var(--gold-1);text-align:right}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold-1),var(--gold-3)) 0/var(--p,0%) 100% no-repeat,rgba(255,255,255,.09)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9px;border:4px solid var(--gold-2);box-shadow:0 2px 10px rgba(255,179,64,.5)}.swrow{display:flex;align-items:center;gap:9px;height:42px}.swrow>span{font-size:12.5px;font-weight:600;color:var(--mute);width:78px;flex:none}.sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);flex:none}.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--gold-2)}.swpick{position:relative;width:28px;height:28px;border-radius:50%;flex:none;background:conic-gradient(#ff5f5f,#ffd65f,#5fff8a,#5fd5ff,#8a5fff,#ff5fd0,#ff5f5f);border:1px solid var(--line2);overflow:hidden}.swpick input{position:absolute;inset:-8px;opacity:0;width:44px;height:44px}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.size{height:88px;border-radius:16px;background:var(--raise);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line)}.size[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold-2),var(--glow);color:var(--gold-1)}.size b{font-size:12px;font-weight:700}.size small{font-size:10.5px;color:var(--mute);margin-top:-5px}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;z-index:20}.sheet{width:100%;background:linear-gradient(180deg,#15161b,#0d0e11);border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line2)}.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 16px}.sheet h2{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}.seg button{height:40px;border-radius:12px;font-weight:700;font-size:13px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--raise2);color:var(--gold-1);box-shadow:inset 0 0 0 1px rgba(255,190,85,.3)}.meta{font:12px var(--mono);color:var(--mute);margin:2px 0 16px}.big{width:100%;height:54px;border-radius:18px;background:var(--gold);color:var(--amber-ink);font-weight:800;font-size:15.5px;margin-bottom:10px;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.45)}.big.alt{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}.big:disabled{opacity:.5}.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);background:rgba(244,241,234,.96);color:#111;padding:10px 18px;border-radius:22px;font-weight:700;font-size:13px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}.toast.show{opacity:1;transform:translate(-50%,0)}.stage.scroll{display:block;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;scroll-behavior:smooth}.stage.scroll::-webkit-scrollbar{display:none}.stage.scroll #cv{display:inline-block;vertical-align:top}.slidenav{flex:none;display:flex;gap:6px;justify-content:center;align-items:center;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}.slidenav::-webkit-scrollbar{display:none}.pill{flex:none;min-width:34px;height:30px;padding:0 11px;border-radius:15px;background:var(--raise);border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:12px}.pill[aria-pressed=true]{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.cnt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.cnt::-webkit-scrollbar{display:none}.cnt button{flex:none;min-width:46px;height:42px;padding:0 12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--text)}.cnt button[aria-pressed=true]{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.cnote{margin:8px 2px 0;color:var(--mute);font-size:12.5px;line-height:1.55}.cnote b{color:var(--gold-1);font-weight:700}.bgseg{display:grid;grid-template-columns:1fr 1fr;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:3px;margin-bottom:10px}.bgseg button{height:34px;border-radius:11px;font-weight:700;font-size:12.5px;color:var(--mute)}.bgseg button[aria-pressed=true]{background:var(--raise2);color:var(--gold-1);box-shadow:inset 0 0 0 1px rgba(255,190,85,.3)}.bgbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.bgbtns button{height:40px;border-radius:13px;background:var(--raise);border:1px solid var(--line);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px}.bgbtns button svg{width:17px;height:17px;color:var(--gold-2)}.bgbtns button:disabled{opacity:.3}.fx{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.fx::-webkit-scrollbar{display:none}.fx button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--mute)}.fx canvas{display:block;width:56px;height:56px;border-radius:14px;border:1px solid var(--line)}.fx button[aria-pressed=true]{color:var(--gold-1)}.fx button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--gold-2),var(--glow);border-color:transparent}.sec{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px;font-weight:700}.sec:first-child{margin-top:0}.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:700}</style></head><body><div class="app"><header><div class="brand"><svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#ffb340"/><stop offset="1" stop-color="#e8892a"/></linearGradient></defs><rect x="2" y="2" width="104" height="104" rx="28" fill="#000" stroke="rgba(255,190,85,.35)" stroke-width="2"/><rect x="33" y="27" width="15" height="54" rx="5" fill="url(#lg)"/><rect x="52" y="27" width="24" height="15" rx="5" fill="url(#lg)"/><rect x="52" y="46" width="17" height="14" rx="5" fill="url(#lg)"/></svg><b>Fram<i>d</i></b></div><button class="iconbtn" id="undo" aria-label="Undo" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="iconbtn" id="redo" aria-label="Redo" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="export" id="exportBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button></header><div class="stage" id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Tap a frame to add a photo</div></div><div class="slidenav" id="slideNav" hidden></div><div class="drawer"><section class="pane" id="p-layout"><div class="row" id="templates"></div><div class="gridctl"><span>Grid</span><div class="step"><button id="rm" aria-label="Fewer rows">−</button><span id="rv">2</span><button id="rp" aria-label="More rows">+</button></div><span>×</span><div class="step"><button id="cm" aria-label="Fewer columns">−</button><span id="cvv">2</span><button id="cp" aria-label="More columns">+</button></div><button class="chip" id="fillBtn" style="margin-left:auto">Add photos</button></div></section><section class="pane" id="p-frame" hidden><div class="empty" id="frameEmpty">Tap a frame on the canvas to edit it.<br>Drag the gaps between frames to resize them.</div><div id="frameTools" hidden><div class="actions"><button class="act" id="aPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="aPhotoL">Photo</span></button><button class="act" id="aSplitV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18"/></svg>Split ‖</button><button class="act" id="aSplitH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/></svg>Split =</button><button class="act" id="aSwap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>Swap</button><button class="act" id="aFit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>Reset</button><button class="act" id="aFlip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7 3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>Flip</button><button class="act" id="aClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Remove</button><button class="act danger" id="aDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>Delete</button></div></div></section><section class="pane" id="p-style" hidden><p class="sec">Background</p><div class="bgseg"><button id="bgmColor" aria-pressed="true">Color</button><button id="bgmPhoto" aria-pressed="false">Photo</button></div><div class="swrow" id="bgRow"><span>Color</span></div><div id="bgPhotoBox" hidden><div class="bgbtns"><button id="bgChoose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="bgChooseL">Choose photo</span></button><button id="bgUseGrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>From grid</button></div><div class="fx" id="fxRow"></div><div class="sl"><label for="bBlur">Blur</label><input type="range" id="bBlur" min="0" max="100" step="1"><output id="oBlur"></output></div><div class="sl"><label for="bGrain">Grain</label><input type="range" id="bGrain" min="0" max="100" step="1"><output id="oGrain"></output></div><div class="sl"><label for="bNoise">Noise</label><input type="range" id="bNoise" min="0" max="100" step="1"><output id="oNoise"></output></div><div class="sl"><label for="bDim">Darken</label><input type="range" id="bDim" min="0" max="80" step="1"><output id="oDim"></output></div><div class="sl"><label for="bSat">Color</label><input type="range" id="bSat" min="0" max="200" step="1"><output id="oSat"></output></div><div class="sl"><label for="bVig">Vignette</label><input type="range" id="bVig" min="0" max="100" step="1"><output id="oVig"></output></div></div><p class="sec">Frames</p><div class="sl"><label for="sGap">Spacing</label><input type="range" id="sGap" min="0" max="80" step="1"><output id="oGap"></output></div><div class="sl"><label for="sMargin">Margin</label><input type="range" id="sMargin" min="0" max="120" step="1"><output id="oMargin"></output></div><div class="sl"><label for="sRadius">Corners</label><input type="range" id="sRadius" min="0" max="150" step="1"><output id="oRadius"></output></div><div class="sl"><label for="sBorder">Border</label><input type="range" id="sBorder" min="0" max="40" step="1"><output id="oBorder"></output></div><div class="swrow" id="bdRow"><span>Border color</span></div></section><section class="pane" id="p-size" hidden><div class="sizes" id="sizes"></div></section><section class="pane" id="p-carousel" hidden><p class="lbl">Carousel slides</p><div class="cnt" id="cntRow"></div><p class="cnote" id="cNote"></p></section><nav class="tabs" role="tablist"><button class="tab" role="tab" data-p="p-layout" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Layout</button><button class="tab" role="tab" data-p="p-frame" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Frame</button><button class="tab" role="tab" data-p="p-style" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Style</button><button class="tab" role="tab" data-p="p-size" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>Size</button><button class="tab" role="tab" data-p="p-carousel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 6v12M20 6v12"/></svg>Carousel</button></nav></div></div><input type="file" id="file" accept="image/*" multiple hidden><div class="toast" id="toast"></div><div class="scrim" id="exportSheet" hidden><div class="sheet"><div class="grab"></div><h2>Export</h2><p class="lbl">Quality</p><div class="seg" id="qSeg"><button data-w="1080">HD</button><button data-w="2160" aria-pressed="true">2K</button><button data-w="3240">Max</button></div><p class="lbl">Format</p><div class="seg" id="fSeg"><button data-f="jpg" aria-pressed="true">JPG</button><button data-f="png">PNG</button></div><div class="meta" id="exMeta"></div><button class="big" id="saveBtn">Save to gallery</button><button class="big alt" id="shareBtn" hidden>Share</button></div></div><script>"use strict";
+let uid = 1;
+const nid = () => 'n' + (uid++);
+const leaf = (photo = null) => ({ id: nid(), t: 'leaf', photo, s: 1, ox: 0, oy: 0, flip: false });
+const split = (dir, r, a, b) => ({ id: nid(), t: 'split', dir, r, a, b });
+function seq(dir, kids) { if (kids.length === 1)
+return kids[0]; return split(dir, 1 / kids.length, kids[0], seq(dir, kids.slice(1))); }
+const L = () => leaf();
+const n = (k) => Array.from({ length: k }, L);
+function grid(rows, cols) { return seq('col', Array.from({ length: rows }, () => seq('row', n(cols)))); }
+const TEMPLATES = [
+() => L(),
+() => seq('row', n(2)),
+() => seq('col', n(2)),
+() => split('row', .5, L(), seq('col', n(2))),
+() => split('col', .5, L(), seq('row', n(2))),
+() => split('row', .62, L(), seq('col', n(2))),
+() => seq('row', n(3)),
+() => seq('col', n(3)),
+() => grid(2, 2),
+() => split('row', .6, L(), seq('col', n(3))),
+() => split('col', .6, L(), seq('row', n(3))),
+() => split('col', .5, seq('row', n(2)), seq('row', n(3))),
+() => split('row', .5, L(), grid(2, 2)),
+() => split('col', .34, split('row', .62, L(), L()), split('row', .38, L(), seq('col', n(2)))),
+() => split('col', .5, seq('row', n(3)), seq('row', n(3))),
+() => split('row', .5, split('col', .62, L(), L()), split('col', .38, L(), L())),
+() => grid(3, 2),
+() => split('col', .4, seq('row', n(2)), grid(2, 3)),
+() => grid(3, 3),
+];
+const SIZES = [
+{ a: [4, 5], name: 'Portrait', note: 'Instagram' },
+{ a: [1, 1], name: 'Square', note: '1:1' },
+{ a: [9, 16], name: 'Story', note: 'Reels · TikTok' },
+{ a: [16, 9], name: 'Landscape', note: 'YouTube' },
+{ a: [3, 4], name: '3:4', note: 'Classic' },
+{ a: [2, 3], name: '2:3', note: 'Print' },
+{ a: [4, 3], name: '4:3', note: 'Wide' },
+{ a: [3, 2], name: '3:2', note: 'Camera' },
+];
+const BG = ['#ffffff', '#f1ede6', '#0d0e11', '#1e2a3a', '#d9cbb4', '#b4442f'];
+const BD = ['#ffffff', '#0d0e11', '#ffbe55', '#d9cbb4'];
+let S = {
+aspect: [4, 5], tree: split('row', .5, L(), seq('col', n(2))),
+gap: 14, margin: 14, radius: 0, border: 0, bg: '#ffffff', bd: '#ffffff', tpl: 3, slides: 1,
+bgMode: 'color', bgImg: null
+};
+const BGFX0 = { key: null, fx: 'soft', blur: 40, grain: 0, noise: 0, dim: 0, sat: 100, vig: 0 };
+const bgp = () => S.bgImg || BGFX0;
+const bgOn = () => S.bgMode === 'photo' && S.bgImg && S.bgImg.key && images.get(S.bgImg.key);
+const bgLight = () => bgOn() ? false : isLight(S.bg);
+const slidesN = () => S.slides || 1;
+const canvasAspect = () => [S.aspect[0] * slidesN(), S.aspect[1]];
+let cview = 'slide';
+const images = new Map();
+let imgKey = 1;
+let sel = null;
+let swapMode = false;
+let prepared = null;
+let grid2 = { r: 2, c: 2 };
+const undoStack = [], redoStack = [];
+const snap = () => JSON.stringify(S);
+function pushUndo(prev) { undoStack.push(prev ?? snap()); if (undoStack.length > 60)
+undoStack.shift(); redoStack.length = 0; syncHistory(); }
+function syncHistory() { $('#undo').disabled = !undoStack.length; $('#redo').disabled = !redoStack.length; }
+function restore(json) { S = JSON.parse(json); if (sel && !findNode(S.tree, sel))
+sel = null; syncAll(); }
+function maxId(node) { const v = parseInt(node.id.slice(1)); return node.t === 'leaf' ? v : Math.max(v, maxId(node.a), maxId(node.b)); }
+function leaves(node, out = []) { if (node.t === 'leaf')
+out.push(node);
+else {
+leaves(node.a, out);
+leaves(node.b, out);
+} return out; }
+function findNode(node, id) { if (node.id === id)
+return node; if (node.t === 'split')
+return findNode(node.a, id) || findNode(node.b, id); return null; }
+function findParent(node, id) { if (node.t !== 'split')
+return null; if (node.a.id === id || node.b.id === id)
+return node; return findParent(node.a, id) || findParent(node.b, id); }
+function replaceNode(id, repl) {
+if (S.tree.id === id) {
+S.tree = repl;
+return;
+}
+const p = findParent(S.tree, id);
+if (!p)
+return;
+if (p.a.id === id)
+p.a = repl;
+else
+p.b = repl;
+}
+const $ = (q) => document.querySelector(q);
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let view = { w: 0, h: 0, dpr: 1 };
+function unit(W) { return W / (1000 * slidesN()); }
+function computeLayout(W, H) {
+const u = unit(W), g = S.gap * u, m = S.margin * u;
+const frames = [], dividers = [];
+const cx = m - g / 2, cy = m - g / 2, cw = W - 2 * m + g, ch = H - 2 * m + g;
+(function walk(nd, x, y, w, h) {
+if (nd.t === 'leaf') {
+frames.push({ node: nd, x: x + g / 2, y: y + g / 2, w: Math.max(1, w - g), h: Math.max(1, h - g) });
+return;
+}
+if (nd.dir === 'row') {
+const w1 = w * nd.r;
+walk(nd.a, x, y, w1, h);
+walk(nd.b, x + w1, y, w - w1, h);
+dividers.push({ node: nd, dir: 'row', pos: x + w1, x, y, w, h });
+}
+else {
+const h1 = h * nd.r;
+walk(nd.a, x, y, w, h1);
+walk(nd.b, x, y + h1, w, h - h1);
+dividers.push({ node: nd, dir: 'col', pos: y + h1, x, y, w, h });
+}
+})(S.tree, cx, cy, cw, ch);
+return { frames, dividers };
+}
+function rr(c, x, y, w, h, r) {
+r = Math.max(0, Math.min(r, w / 2, h / 2));
+c.beginPath();
+c.moveTo(x + r, y);
+c.arcTo(x + w, y, x + w, y + h, r);
+c.arcTo(x + w, y + h, x, y + h, r);
+c.arcTo(x, y + h, x, y, r);
+c.arcTo(x, y, x + w, y, r);
+c.closePath();
+}
+function coverGeom(img, f, nd) {
+const iw = img.naturalWidth, ih = img.naturalHeight;
+const s = Math.max(f.w / iw, f.h / ih) * nd.s;
+const dw = iw * s, dh = ih * s;
+const mx = (dw - f.w) / 2, my = (dh - f.h) / 2;
+return { dw, dh, mx, my, x: f.x + f.w / 2 - dw / 2 + nd.ox * mx, y: f.y + f.h / 2 - dh / 2 + nd.oy * my };
+}
+function noiseTile(color) {
+const n = 256, t = document.createElement('canvas');
+t.width = t.height = n;
+const x = t.getContext('2d'), d = x.createImageData(n, n);
+let seed = color ? 7919 : 104729;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+for (let i = 0; i < d.data.length; i += 4) {
+if (color) {
+d.data[i] = rnd() * 255;
+d.data[i + 1] = rnd() * 255;
+d.data[i + 2] = rnd() * 255;
+}
+else {
+const v = 128 + (rnd() + rnd() + rnd() - 1.5) * 150;
+d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+}
+d.data[i + 3] = 255;
+}
+x.putImageData(d, 0, 0);
+return t;
+}
+const TILES = {};
+const CANVAS_FILTER = (() => {
+try {
+const c = document.createElement('canvas');
+c.width = c.height = 9;
+const x = c.getContext('2d');
+x.filter = 'blur(2px)';
+x.fillStyle = '#000';
+x.fillRect(4, 4, 1, 1);
+return x.getImageData(1, 4, 1, 1).data[3] > 0;
+}
+catch (e) {
+return false;
+}
+})();
+function softDraw(x, img, dx, dy, dw, dh, r) {
+const k = Math.max(1, r / 2.2);
+const sw = Math.max(2, Math.round(dw / k)), sh = Math.max(2, Math.round(dh / k));
+const a = document.createElement('canvas');
+a.width = sw;
+a.height = sh;
+const ax = a.getContext('2d');
+ax.imageSmoothingQuality = 'high';
+ax.drawImage(img, 0, 0, sw, sh);
+const b = document.createElement('canvas');
+b.width = sw;
+b.height = sh;
+const bx = b.getContext('2d');
+for (let pass = 0; pass < 2; pass++) {
+bx.clearRect(0, 0, sw, sh);
+bx.globalAlpha = 1;
+bx.drawImage(a, 0, 0);
+bx.globalAlpha = 1 / 3;
+bx.drawImage(a, -1, 0);
+bx.drawImage(a, 1, 0);
+ax.clearRect(0, 0, sw, sh);
+ax.globalAlpha = 1;
+ax.drawImage(b, 0, 0);
+ax.globalAlpha = 1 / 3;
+ax.drawImage(b, 0, -1);
+ax.drawImage(b, 0, 1);
+ax.globalAlpha = 1;
+}
+x.imageSmoothingQuality = 'high';
+x.drawImage(a, dx, dy, dw, dh);
+}
+const tile = (k) => TILES[k] || (TILES[k] = noiseTile(k === 'c'));
+let bgCache = { sig: '', c: null };
+function bgLayer(W, H, offX, rw, preview) {
+const p = bgp(), img = images.get(p.key), u = unit(W);
+const sig = [W, H, offX, rw, p.key, p.blur, p.grain, p.noise, p.dim, p.sat, p.vig].join('|');
+if (preview && bgCache.sig === sig)
+return bgCache.c;
+const c = document.createElement('canvas');
+c.width = Math.ceil(rw);
+c.height = Math.ceil(H);
+const x = c.getContext('2d');
+x.translate(-offX, 0);
+const r = p.blur * u * 0.6;
+const bx = -r * 2, by = -r * 2, bw = W + r * 4, bh = H + r * 4;
+const iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(bw / iw, bh / ih);
+const dw = iw * k, dh = ih * k;
+const f = [];
+if (r > 0.3)
+f.push(`blur(${r.toFixed(1)}px)`);
+if (p.sat !== 100)
+f.push(`saturate(${p.sat}%)`);
+if (p.dim)
+f.push(`brightness(${(1 - p.dim / 100).toFixed(3)})`);
+if (CANVAS_FILTER) {
+x.filter = f.length ? f.join(' ') : 'none';
+x.imageSmoothingQuality = 'high';
+x.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+x.filter = 'none';
+}
+else {
+if (r > 0.3)
+softDraw(x, img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh, r);
+else {
+x.imageSmoothingQuality = 'high';
+x.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+}
+if (p.sat < 100) {
+x.save();
+x.globalCompositeOperation = 'saturation';
+x.globalAlpha = 1 - p.sat / 100;
+x.fillStyle = '#808080';
+x.fillRect(offX, 0, rw, H);
+x.restore();
+}
+if (p.sat > 100) {
+x.save();
+x.globalCompositeOperation = 'soft-light';
+x.globalAlpha = Math.min(.5, (p.sat - 100) / 200);
+x.drawImage(c, offX, 0);
+x.restore();
+}
+if (p.dim) {
+x.save();
+x.globalAlpha = p.dim / 100;
+x.fillStyle = '#000';
+x.fillRect(offX, 0, rw, H);
+x.restore();
+}
+}
+if (p.vig) {
+const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2;
+const g = x.createRadialGradient(cx, cy, R * 0.35, cx, cy, R);
+g.addColorStop(0, 'rgba(0,0,0,0)');
+g.addColorStop(1, `rgba(0,0,0,${(p.vig / 100 * 0.85).toFixed(3)})`);
+x.fillStyle = g;
+x.fillRect(offX, 0, rw, H);
+}
+const grainLayer = (key, amt, size, mode) => {
+const pat = x.createPattern(tile(key), 'repeat');
+const sc = Math.max(1, size * u);
+pat.setTransform(new DOMMatrix().scale(sc, sc));
+x.save();
+x.globalCompositeOperation = mode;
+x.globalAlpha = amt;
+x.fillStyle = pat;
+x.fillRect(offX, 0, rw, H);
+x.restore();
+};
+if (p.grain)
+grainLayer('m', p.grain / 100 * 0.6, 0.9, 'overlay');
+if (p.noise)
+grainLayer('c', p.noise / 100 * 0.55, 1.8, 'soft-light');
+if (preview)
+bgCache = { sig, c };
+return c;
+}
+function render(c, W, H, preview, offX = 0) {
+const u = unit(W);
+c.save();
+if (offX)
+c.translate(-offX, 0);
+c.fillStyle = S.bg;
+c.fillRect(0, 0, W, H);
+if (bgOn()) {
+const rw = preview ? W : W / slidesN();
+c.drawImage(bgLayer(W, H, offX, rw, preview), offX, 0);
+}
+const { frames } = computeLayout(W, H);
+const rad = S.radius * u, bw = S.border * u;
+for (const f of frames) {
+const nd = f.node, img = nd.photo && images.get(nd.photo);
+c.save();
+rr(c, f.x, f.y, f.w, f.h, rad);
+c.clip();
+if (img && img.complete && img.naturalWidth) {
+const gm = coverGeom(img, f, nd);
+c.imageSmoothingQuality = 'high';
+if (nd.flip) {
+c.translate(gm.x + gm.dw / 2, 0);
+c.scale(-1, 1);
+c.drawImage(img, -gm.dw / 2, gm.y, gm.dw, gm.dh);
+c.setTransform(1, 0, 0, 1, 0, 0);
+}
+else
+c.drawImage(img, gm.x, gm.y, gm.dw, gm.dh);
+}
+else if (preview) {
+c.fillStyle = bgLight() ? '#e6e8ec' : 'rgba(38,42,50,.85)';
+c.fillRect(f.x, f.y, f.w, f.h);
+const k = Math.min(f.w, f.h) * 0.11, mx = f.x + f.w / 2, my = f.y + f.h / 2;
+c.strokeStyle = bgLight() ? '#9aa0aa' : '#8a909b';
+c.lineWidth = Math.max(1.5 * view.dpr, k * 0.16);
+c.lineCap = 'round';
+c.beginPath();
+c.moveTo(mx - k, my);
+c.lineTo(mx + k, my);
+c.moveTo(mx, my - k);
+c.lineTo(mx, my + k);
+c.stroke();
+}
+if (bw > 0) {
+c.lineWidth = bw * 2;
+c.strokeStyle = S.bd;
+rr(c, f.x, f.y, f.w, f.h, rad);
+c.stroke();
+}
+c.restore();
+if (preview && (nd.id === sel || (swapMode && nd.id === swapFrom))) {
+c.save();
+c.lineWidth = 3 * view.dpr;
+c.strokeStyle = '#ffbe55';
+rr(c, f.x + 1.5 * view.dpr, f.y + 1.5 * view.dpr, f.w - 3 * view.dpr, f.h - 3 * view.dpr, Math.max(0, rad - 1.5 * view.dpr));
+c.stroke();
+c.restore();
+}
+}
+if (preview && slidesN() > 1)
+drawCuts(c, W, H);
+c.restore();
+}
+function drawCuts(c, W, H) {
+const n = slidesN(), sw = W / n, d = view.dpr;
+c.save();
+for (let i = 1; i < n; i++) {
+const x = Math.round(i * sw);
+c.setLineDash([]);
+c.strokeStyle = 'rgba(0,0,0,.55)';
+c.lineWidth = 3 * d;
+c.beginPath();
+c.moveTo(x, 0);
+c.lineTo(x, H);
+c.stroke();
+c.setLineDash([7 * d, 6 * d]);
+c.strokeStyle = '#ffbe55';
+c.lineWidth = 1.6 * d;
+c.beginPath();
+c.moveTo(x, 0);
+c.lineTo(x, H);
+c.stroke();
+}
+c.setLineDash([]);
+c.font = `800 ${11 * d}px system-ui,sans-serif`;
+c.textBaseline = 'middle';
+c.textAlign = 'center';
+for (let i = 0; i < n; i++) {
+const t = (i + 1) + '/' + n, bw = 34 * d, bh = 20 * d, bx = i * sw + 8 * d, by = 8 * d;
+c.fillStyle = 'rgba(7,7,10,.78)';
+rr(c, bx, by, bw, bh, bh / 2);
+c.fill();
+c.fillStyle = '#ffd98a';
+c.fillText(t, bx + bw / 2, by + bh / 2 + .5 * d);
+}
+c.restore();
+}
+function isLight(hex) { const v = parseInt(hex.slice(1), 16); const r = v >> 16 & 255, g = v >> 8 & 255, b = v & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 140; }
+function fit() {
+const st = $('#stage'), pad = 32, n = slidesN();
+syncSlideNav();
+const big = n > 1 && cview === 'slide';
+st.classList.toggle('scroll', big);
+st.style.paddingLeft = st.style.paddingRight = st.style.paddingTop = '';
+const aw = st.clientWidth - pad, ah = st.clientHeight - 22;
+let w, h;
+if (big) {
+const [a, b] = S.aspect;
+let sw = ah * a / b;
+h = ah;
+if (sw > aw * 0.84) {
+sw = aw * 0.84;
+h = sw * b / a;
+}
+w = sw * n;
+const side = Math.max(16, (st.clientWidth - sw) / 2);
+st.style.paddingLeft = st.style.paddingRight = side + 'px';
+st.style.paddingTop = Math.max(6, (ah + 22 - h) / 2 - 4) + 'px';
+}
+else {
+st.style.paddingTop = '';
+const [a, b] = canvasAspect();
+w = aw;
+h = aw * b / a;
+if (h > ah) {
+h = ah;
+w = ah * a / b;
+}
+}
+view.w = Math.floor(w);
+view.h = Math.floor(h);
+view.dpr = Math.min(3, window.devicePixelRatio || 1);
+cv.style.width = view.w + 'px';
+cv.style.height = view.h + 'px';
+cv.width = Math.round(view.w * view.dpr);
+cv.height = Math.round(view.h * view.dpr);
+draw();
+}
+let raf = 0;
+function draw() { if (raf)
+return; raf = requestAnimationFrame(() => { raf = 0; render(ctx, cv.width, cv.height, true); }); }
+const ptrs = new Map();
+let gest = null, swapFrom = null;
+function toCanvas(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * view.dpr, y: (e.clientY - r.top) * view.dpr }; }
+function hitFrame(p) { return computeLayout(cv.width, cv.height).frames.find(f => p.x >= f.x && p.x <= f.x + f.w && p.y >= f.y && p.y <= f.y + f.h); }
+function hitDivider(p) {
+const tol = 16 * view.dpr;
+let best = null, bd = 1e9;
+for (const d of computeLayout(cv.width, cv.height).dividers) {
+if (d.dir === 'row') {
+if (p.y < d.y || p.y > d.y + d.h)
+continue;
+const dist = Math.abs(p.x - d.pos);
+if (dist < tol && dist < bd) {
+bd = dist;
+best = d;
+}
+}
+else {
+if (p.x < d.x || p.x > d.x + d.w)
+continue;
+const dist = Math.abs(p.y - d.pos);
+if (dist < tol && dist < bd) {
+bd = dist;
+best = d;
+}
+}
+}
+return best;
+}
+function frameAt(id) { return computeLayout(cv.width, cv.height).frames.find(f => f.node.id === id); }
+cv.addEventListener('pointerdown', (e) => {
+cv.setPointerCapture(e.pointerId);
+const p = toCanvas(e);
+ptrs.set(e.pointerId, p);
+if (ptrs.size === 1) {
+const f = hitFrame(p);
+const d = hitDivider(p);
+const insideDepth = f ? Math.min(p.x - f.x, f.x + f.w - p.x, p.y - f.y, f.y + f.h - p.y) : -1;
+if (d && (!f || insideDepth < 10 * view.dpr)) {
+gest = { type: 'divider', d, before: snap(), moved: false };
+}
+else {
+gest = { type: 'frame', f, start: p, t: Date.now(), before: snap(), moved: false,
+s0: f ? { ox: f.node.ox, oy: f.node.oy } : null };
+}
+}
+else if (ptrs.size === 2 && gest) {
+const [a, b] = [...ptrs.values()];
+const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+const f = (gest.f) || hitFrame(mid);
+if (f && f.node.photo) {
+gest = { type: 'pinch', f, before: gest.before, moved: true, d0: Math.hypot(a.x - b.x, a.y - b.y), s0: f.node.s, mid0: mid, o0: { ox: f.node.ox, oy: f.node.oy } };
+if (sel !== f.node.id) {
+sel = f.node.id;
+syncFrame();
+}
+}
+}
+});
+cv.addEventListener('pointermove', (e) => {
+if (!ptrs.has(e.pointerId) || !gest)
+return;
+const p = toCanvas(e);
+ptrs.set(e.pointerId, p);
+if (gest.type === 'divider') {
+const d = gest.d, nd = d.node;
+const min = 0.08;
+let r = d.dir === 'row' ? (p.x - d.x) / d.w : (p.y - d.y) / d.h;
+nd.r = Math.max(min, Math.min(1 - min, r));
+gest.moved = true;
+draw();
+}
+else if (gest.type === 'frame' && gest.f) {
+const dx = p.x - gest.start.x, dy = p.y - gest.start.y;
+if (!gest.moved && Math.hypot(dx, dy) < 8 * view.dpr)
+return;
+gest.moved = true;
+const nd = gest.f.node, img = nd.photo && images.get(nd.photo);
+if (!img)
+return;
+if (sel !== nd.id) {
+sel = nd.id;
+syncFrame();
+}
+const f = frameAt(nd.id) || gest.f, gm = coverGeom(img, f, nd);
+const sx = nd.flip ? -1 : 1;
+if (gm.mx > 0.5)
+nd.ox = clamp(gest.s0.ox + dx / gm.mx, -1, 1);
+if (gm.my > 0.5)
+nd.oy = clamp(gest.s0.oy + dy / gm.my, -1, 1);
+void sx;
+draw();
+}
+else if (gest.type === 'pinch' && ptrs.size >= 2) {
+const [a, b] = [...ptrs.values()];
+const dist = Math.hypot(a.x - b.x, a.y - b.y), mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+const nd = gest.f.node, img = images.get(nd.photo);
+if (!img)
+return;
+nd.s = clamp(gest.s0 * dist / gest.d0, 1, 6);
+const f = frameAt(nd.id) || gest.f, gm = coverGeom(img, f, nd);
+if (gm.mx > 0.5)
+nd.ox = clamp(gest.o0.ox + (mid.x - gest.mid0.x) / gm.mx, -1, 1);
+else
+nd.ox = 0;
+if (gm.my > 0.5)
+nd.oy = clamp(gest.o0.oy + (mid.y - gest.mid0.y) / gm.my, -1, 1);
+else
+nd.oy = 0;
+draw();
+}
+});
+function endPtr(e) {
+if (!ptrs.has(e.pointerId))
+return;
+ptrs.delete(e.pointerId);
+if (ptrs.size > 0 || !gest)
+return;
+const g = gest;
+gest = null;
+if (g.moved) {
+if (g.before !== snap())
+pushUndo(g.before);
+hideHint();
+return;
+}
+if (g.type === 'frame')
+onTap(g.f);
+}
+cv.addEventListener('pointerup', endPtr);
+cv.addEventListener('pointercancel', endPtr);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function onTap(f) {
+if (swapMode) {
+if (f && swapFrom && f.node.id !== swapFrom) {
+const a = findNode(S.tree, swapFrom), b = f.node;
+const before = snap();
+for (const k of ['photo', 's', 'ox', 'oy', 'flip']) {
+const t = a[k];
+a[k] = b[k];
+b[k] = t;
+}
+pushUndo(before);
+sel = b.id;
+toast('Swapped');
+}
+setSwap(false);
+syncFrame();
+draw();
+return;
+}
+if (!f) {
+sel = null;
+syncFrame();
+draw();
+return;
+}
+sel = f.node.id;
+syncFrame();
+draw();
+if (!f.node.photo)
+pick(f.node.id);
+else
+showTab('p-frame');
+}
+let pickTarget = null;
+function loadImg(file) {
+return new Promise(res => {
+const img = new Image();
+let done = false;
+const ok = () => { if (!done && img.naturalWidth) {
+done = true;
+res(img);
+} };
+const bad = () => { if (!done) {
+done = true;
+res(null);
+} };
+img.onload = ok;
+img.onerror = bad;
+img.src = URL.createObjectURL(file);
+if (img.decode)
+img.decode().then(ok, () => setTimeout(() => { if (img.complete && img.naturalWidth)
+ok(); }, 400));
+setTimeout(() => { if (img.complete && img.naturalWidth)
+ok();
+else
+bad(); }, 20000);
+});
+}
+async function shrinkImg(img) {
+const M = 3240, w = img.naturalWidth, h = img.naturalHeight;
+if (window.AndroidBridge || Math.max(w, h) <= M)
+return img;
+const k = M / Math.max(w, h), c = document.createElement('canvas');
+c.width = Math.round(w * k);
+c.height = Math.round(h * k);
+const x = c.getContext('2d');
+x.imageSmoothingQuality = 'high';
+x.drawImage(img, 0, 0, c.width, c.height);
+const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+c.width = c.height = 0;
+const out = blob && await loadImg(blob);
+if (out) {
+URL.revokeObjectURL(img.src);
+return out;
+}
+return img;
+}
+function pick(target) { pickTarget = target; const fi = $('#file'); fi.value = ''; fi.click(); }
+$('#file').addEventListener('change', async (e) => {
+const files = [...e.target.files];
+if (!files.length)
+return;
+if (pickTarget === 'bg') {
+let img = await loadImg(files[0]);
+if (!img) {
+toast('Could not open that photo');
+return;
+}
+img = await shrinkImg(img);
+const key = 'i' + (imgKey++);
+images.set(key, img);
+mutate(() => { S.bgImg = { ...bgp(), key }; S.bgMode = 'photo'; });
+return;
+}
+const before = snap();
+const keys = [];
+for (const file of files) {
+const key = 'i' + (imgKey++);
+let img = await loadImg(file);
+if (!img)
+continue;
+img = await shrinkImg(img);
+images.set(key, img);
+keys.push(key);
+}
+if (!keys.length) {
+toast('Could not open that photo');
+return;
+}
+const all = leaves(S.tree);
+let targets;
+if (pickTarget && pickTarget !== 'fill') {
+const i = all.findIndex(l => l.id === pickTarget);
+targets = [all[i], ...all.slice(i + 1).filter(l => !l.photo), ...all.slice(0, i).filter(l => !l.photo)];
+}
+else
+targets = all.filter(l => !l.photo);
+let used = 0;
+for (const t of targets) {
+if (used >= keys.length)
+break;
+if (!t)
+continue;
+Object.assign(t, { photo: keys[used++], s: 1, ox: 0, oy: 0, flip: false });
+}
+pushUndo(before);
+if (used < keys.length)
+toast(`${keys.length - used} photo${keys.length - used > 1 ? 's' : ''} didn't fit. Add more frames.`);
+hideHint();
+syncAll();
+});
+function showTab(id) {
+document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === id));
+document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== id);
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.p)));
+function buildTemplates() {
+const box = $('#templates');
+box.textContent = '';
+const [a, b] = canvasAspect();
+const th = 64, tw = Math.round(th * a / b);
+TEMPLATES.forEach((mk, i) => {
+const btn = document.createElement('button');
+btn.className = 'thumb';
+btn.setAttribute('aria-pressed', S.tpl === i);
+btn.setAttribute('aria-label', 'Layout ' + (i + 1));
+const c = document.createElement('canvas');
+const dpr = view.dpr || 2;
+const W = Math.round(Math.min(tw, 110) * dpr), H = Math.round(th * dpr * Math.min(1, 110 / tw));
+c.width = W;
+c.height = H;
+c.style.width = W / dpr + 'px';
+c.style.height = H / dpr + 'px';
+const t = mk(), g = 3 * dpr;
+const x = c.getContext('2d');
+(function walk(nd, X, Y, w, h) {
+if (nd.t === 'leaf') {
+x.fillStyle = '#8b919c';
+x.beginPath();
+x.roundRect ? x.roundRect(X + g / 2, Y + g / 2, w - g, h - g, 2 * dpr) : x.rect(X + g / 2, Y + g / 2, w - g, h - g);
+x.fill();
+return;
+}
+if (nd.dir === 'row') {
+const w1 = w * nd.r;
+walk(nd.a, X, Y, w1, h);
+walk(nd.b, X + w1, Y, w - w1, h);
+}
+else {
+const h1 = h * nd.r;
+walk(nd.a, X, Y, w, h1);
+walk(nd.b, X, Y + h1, w, h - h1);
+}
+})(t, -g / 2, -g / 2, W + g, H + g);
+btn.appendChild(c);
+btn.addEventListener('click', () => applyTree(mk(), i));
+box.appendChild(btn);
+});
+}
+function applyTree(t, tpl) {
+const before = snap();
+const old = leaves(S.tree).filter(l => l.photo);
+const nl = leaves(t);
+old.forEach((o, i) => { if (nl[i])
+Object.assign(nl[i], { photo: o.photo, s: o.s, ox: o.ox, oy: o.oy, flip: o.flip }); });
+S.tree = t;
+S.tpl = tpl;
+sel = null;
+pushUndo(before);
+if (old.length > nl.length)
+toast(`${old.length - nl.length} photo${old.length - nl.length > 1 ? 's' : ''} left out of this layout`);
+syncAll();
+}
+function stepGrid(dr, dc) {
+grid2.r = clamp(grid2.r + dr, 1, 6);
+grid2.c = clamp(grid2.c + dc, 1, 6);
+$('#rv').textContent = grid2.r;
+$('#cvv').textContent = grid2.c;
+applyTree(grid(grid2.r, grid2.c), -1);
+}
+$('#rm').onclick = () => stepGrid(-1, 0);
+$('#rp').onclick = () => stepGrid(1, 0);
+$('#cm').onclick = () => stepGrid(0, -1);
+$('#cp').onclick = () => stepGrid(0, 1);
+$('#fillBtn').onclick = () => pick('fill');
+function selNode() { return sel && findNode(S.tree, sel); }
+function mutate(fn) { const before = snap(); fn(); pushUndo(before); syncAll(); }
+$('#aPhoto').onclick = () => { if (sel)
+pick(sel); };
+$('#aSplitV').onclick = () => splitSel('row');
+$('#aSplitH').onclick = () => splitSel('col');
+function splitSel(dir) {
+const nd = selNode();
+if (!nd)
+return;
+mutate(() => { const keep = { ...nd, id: nid() }; const fresh = L(); replaceNode(nd.id, split(dir, .5, keep, fresh)); sel = keep.id; S.tpl = -1; });
+}
+$('#aDel').onclick = () => {
+const nd = selNode();
+if (!nd)
+return;
+if (S.tree.id === nd.id) {
+mutate(() => { nd.photo = null; });
+return;
+}
+mutate(() => { const p = findParent(S.tree, nd.id); const sib = p.a.id === nd.id ? p.b : p.a; replaceNode(p.id, sib); sel = null; S.tpl = -1; });
+};
+$('#aClear').onclick = () => { const nd = selNode(); if (nd && nd.photo)
+mutate(() => { nd.photo = null; nd.s = 1; nd.ox = nd.oy = 0; nd.flip = false; }); };
+$('#aFit').onclick = () => { const nd = selNode(); if (nd && nd.photo)
+mutate(() => { nd.s = 1; nd.ox = nd.oy = 0; }); };
+$('#aFlip').onclick = () => { const nd = selNode(); if (nd && nd.photo)
+mutate(() => { nd.flip = !nd.flip; }); };
+$('#aSwap').onclick = () => { if (swapMode) {
+setSwap(false);
+return;
+} const nd = selNode(); if (nd) {
+setSwap(true);
+swapFrom = nd.id;
+toast('Tap another frame to swap');
+draw();
+} };
+function setSwap(on) { swapMode = on; if (!on)
+swapFrom = null; $('#aSwap').classList.toggle('on', on); }
+function syncFrame() {
+const nd = selNode();
+$('#frameEmpty').hidden = !!nd;
+$('#frameTools').hidden = !nd;
+if (!nd)
+return;
+const has = !!nd.photo;
+$('#aPhotoL').textContent = has ? 'Replace' : 'Add photo';
+for (const id of ['aFit', 'aFlip', 'aClear'])
+$('#' + id).disabled = !has;
+$('#aDel').disabled = S.tree.id === nd.id && !has;
+$('#aSwap').disabled = leaves(S.tree).length < 2;
+}
+const sliders = [['sGap', 'gap', 'oGap'], ['sMargin', 'margin', 'oMargin'], ['sRadius', 'radius', 'oRadius'], ['sBorder', 'border', 'oBorder']];
+let slideBefore = null;
+for (const [sid, key, oid] of sliders) {
+const el = $('#' + sid);
+el.addEventListener('pointerdown', () => { slideBefore = snap(); });
+el.addEventListener('input', () => { if (!slideBefore)
+slideBefore = snap(); S[key] = +el.value; syncSliders(); draw(); });
+el.addEventListener('change', () => { if (slideBefore && slideBefore !== snap())
+pushUndo(slideBefore); slideBefore = null; });
+}
+function syncSliders() {
+for (const [sid, key, oid] of sliders) {
+const el = $('#' + sid);
+el.value = S[key];
+$('#' + oid).textContent = S[key];
+el.style.setProperty('--p', (S[key] / el.max * 100) + '%');
+}
+}
+function buildSwatches(rowId, list, key) {
+const row = $(rowId);
+row.querySelectorAll('.sw,.swpick').forEach(x => x.remove());
+for (const col of list) {
+const b = document.createElement('button');
+b.className = 'sw';
+b.style.background = col;
+b.dataset.c = col;
+b.setAttribute('aria-label', col);
+b.onclick = () => mutate(() => { S[key] = col; });
+row.appendChild(b);
+}
+const pk = document.createElement('label');
+pk.className = 'swpick';
+pk.title = 'Custom color';
+const inp = document.createElement('input');
+inp.type = 'color';
+inp.value = S[key];
+inp.setAttribute('aria-label', 'Custom color');
+let before = null;
+inp.addEventListener('input', () => { if (!before)
+before = snap(); S[key] = inp.value; syncSwatches(); draw(); });
+inp.addEventListener('change', () => { if (before)
+pushUndo(before); before = null; });
+pk.appendChild(inp);
+row.appendChild(pk);
+}
+function syncSwatches() {
+for (const [rowId, key] of [['#bgRow', 'bg'], ['#bdRow', 'bd']]) {
+$(rowId).querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.c.toLowerCase() === S[key].toLowerCase()));
+}
+}
+const FX = {
+none: { name: 'None', blur: 0, grain: 0, noise: 0, dim: 0, sat: 100, vig: 0 },
+soft: { name: 'Soft', blur: 40, grain: 0, noise: 0, dim: 0, sat: 100, vig: 0 },
+film: { name: 'Film', blur: 30, grain: 55, noise: 0, dim: 8, sat: 85, vig: 30 },
+dreamy: { name: 'Dreamy', blur: 75, grain: 12, noise: 0, dim: 0, sat: 125, vig: 0 },
+moody: { name: 'Moody', blur: 45, grain: 28, noise: 0, dim: 45, sat: 70, vig: 55 },
+retro: { name: 'Retro', blur: 25, grain: 30, noise: 55, dim: 5, sat: 80, vig: 35 },
+};
+const bSliders = [['bBlur', 'blur', 'oBlur'], ['bGrain', 'grain', 'oGrain'], ['bNoise', 'noise', 'oNoise'], ['bDim', 'dim', 'oDim'], ['bSat', 'sat', 'oSat'], ['bVig', 'vig', 'oVig']];
+let bBefore = null;
+for (const [sid, key] of bSliders) {
+const el = $('#' + sid);
+el.addEventListener('pointerdown', () => { bBefore = snap(); });
+el.addEventListener('input', () => { if (!bBefore)
+bBefore = snap(); S.bgImg = { ...bgp(), [key]: +el.value, fx: null }; syncBg(); draw(); });
+el.addEventListener('change', () => { if (bBefore && bBefore !== snap())
+pushUndo(bBefore); bBefore = null; });
+}
+function firstGridPhoto() { const nd = selNode(); if (nd && nd.photo)
+return nd.photo; const l = leaves(S.tree).find(l => l.photo); return l ? l.photo : null; }
+$('#bgmColor').onclick = () => { if (S.bgMode !== 'color')
+mutate(() => { S.bgMode = 'color'; }); };
+$('#bgmPhoto').onclick = () => {
+if (S.bgMode === 'photo')
+return;
+if (S.bgImg && S.bgImg.key && images.get(S.bgImg.key)) {
+mutate(() => { S.bgMode = 'photo'; });
+return;
+}
+const g = firstGridPhoto();
+if (g)
+mutate(() => { S.bgImg = { ...bgp(), key: g }; S.bgMode = 'photo'; });
+else {
+S.bgMode = 'photo';
+syncBg();
+pick('bg');
+}
+};
+$('#bgChoose').onclick = () => pick('bg');
+$('#bgUseGrid').onclick = () => { const g = firstGridPhoto(); if (g)
+mutate(() => { S.bgImg = { ...bgp(), key: g }; S.bgMode = 'photo'; });
+else
+toast('Add photos to the grid first'); };
+let fxThumbKey = '';
+function buildFx() {
+const row = $('#fxRow');
+row.textContent = '';
+for (const [id, f] of Object.entries(FX)) {
+const b = document.createElement('button');
+b.dataset.fx = id;
+const c = document.createElement('canvas');
+c.width = c.height = 112;
+const l = document.createElement('span');
+l.textContent = f.name;
+b.append(c, l);
+b.onclick = () => mutate(() => { const { name, ...v } = f; S.bgImg = { ...bgp(), ...v, fx: id }; S.bgMode = 'photo'; });
+row.appendChild(b);
+}
+fxThumbKey = '';
+}
+function drawFxThumbs() {
+const p = bgp(), img = p.key && images.get(p.key);
+if (!img || fxThumbKey === p.key)
+return;
+fxThumbKey = p.key;
+const keep = S.bgImg;
+document.querySelectorAll('#fxRow button').forEach(b => {
+const f = FX[b.dataset.fx], c = b.querySelector('canvas'), x = c.getContext('2d');
+S.bgImg = { ...p, ...f };
+x.clearRect(0, 0, 112, 112);
+x.drawImage(bgLayer(1000 * slidesN() * 0.112, 112, 0, 112, false), 0, 0);
+});
+S.bgImg = keep;
+}
+function syncBg() {
+const ph = S.bgMode === 'photo', p = bgp();
+$('#bgmColor').setAttribute('aria-pressed', !ph);
+$('#bgmPhoto').setAttribute('aria-pressed', ph);
+$('#bgRow').hidden = ph;
+$('#bgPhotoBox').hidden = !ph;
+$('#bgChooseL').textContent = p.key && images.get(p.key) ? 'Change photo' : 'Choose photo';
+$('#bgUseGrid').disabled = !leaves(S.tree).some(l => l.photo);
+for (const [sid, key, oid] of bSliders) {
+const el = $('#' + sid);
+el.value = p[key];
+$('#' + oid).textContent = p[key];
+el.style.setProperty('--p', (p[key] / el.max * 100) + '%');
+}
+document.querySelectorAll('#fxRow button').forEach(b => b.setAttribute('aria-pressed', b.dataset.fx === p.fx));
+if (ph)
+drawFxThumbs();
+}
+function buildSizes() {
+const box = $('#sizes');
+box.textContent = '';
+SIZES.forEach(sz => {
+const b = document.createElement('button');
+b.className = 'size';
+const [a, c] = sz.a, k = 26 / Math.max(a, c);
+b.innerHTML = `<i style="width:${Math.round(a * k)}px;height:${Math.round(c * k)}px"></i><b></b><small></small>`;
+b.querySelector('b').textContent = sz.name;
+b.querySelector('small').textContent = sz.note;
+b.dataset.a = sz.a.join(':');
+b.onclick = () => { mutate(() => { S.aspect = sz.a.slice(); }); };
+box.appendChild(b);
+});
+}
+function syncSizes() { document.querySelectorAll('.size').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === S.aspect.join(':'))); }
+function buildCarousel() {
+const row = $('#cntRow');
+row.textContent = '';
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(k => {
+const b = document.createElement('button');
+b.dataset.k = k;
+b.textContent = k === 1 ? 'Off' : k;
+b.setAttribute('aria-label', k === 1 ? 'Carousel off' : k + ' slides');
+b.onclick = () => { if (slidesN() === k)
+return; cview = 'slide'; mutate(() => { S.slides = k; }); if (k > 1)
+setTimeout(() => goSlide(0), 60); };
+row.appendChild(b);
+});
+}
+function syncCarousel() {
+const n = slidesN();
+document.querySelectorAll('#cntRow button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === n));
+const sz = SIZES.find(z => z.a.join(':') === S.aspect.join(':'));
+const nm = sz ? `${sz.name} (${S.aspect.join(':')})` : S.aspect.join(':');
+$('#cNote').innerHTML = n > 1
+? `Design across <b>${n} slides</b>. Export saves <b>${n} photos</b> in order. Slide size: <b>${nm}</b>`
+: `One wide design that <b>Export splits into slides</b> — seamless Instagram carousels.`;
+}
+function syncSlideNav() {
+const nav = $('#slideNav'), n = slidesN();
+nav.hidden = n < 2;
+if (n < 2)
+return;
+nav.textContent = '';
+const all = document.createElement('button');
+all.className = 'pill';
+all.textContent = 'All';
+all.setAttribute('aria-pressed', cview === 'all');
+all.onclick = () => { cview = cview === 'all' ? 'slide' : 'all'; fit(); };
+nav.appendChild(all);
+for (let i = 0; i < n; i++) {
+const b = document.createElement('button');
+b.className = 'pill';
+b.textContent = i + 1;
+b.dataset.i = i;
+b.setAttribute('aria-pressed', 'false');
+b.onclick = () => { if (cview !== 'slide') {
+cview = 'slide';
+fit();
+} goSlide(i); };
+nav.appendChild(b);
+}
+markSlide();
+}
+function goSlide(i) {
+const st = $('#stage');
+if (!st.classList.contains('scroll'))
+return;
+st.scrollTo({ left: i * (view.w / slidesN()), behavior: 'smooth' });
+}
+function markSlide() {
+const st = $('#stage'), n = slidesN();
+const cur = cview === 'slide' ? Math.round(st.scrollLeft / Math.max(1, view.w / n)) : -1;
+document.querySelectorAll('#slideNav .pill[data-i]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === cur));
+}
+$('#stage').addEventListener('scroll', () => { if (slidesN() > 1)
+markSlide(); }, { passive: true });
+$('#undo').onclick = () => { if (!undoStack.length)
+return; redoStack.push(snap()); restore(undoStack.pop()); syncHistory(); };
+$('#redo').onclick = () => { if (!redoStack.length)
+return; undoStack.push(snap()); restore(redoStack.pop()); syncHistory(); };
+let lastAspect = '';
+function syncAll() {
+uid = Math.max(uid, maxId(S.tree) + 1);
+syncFrame();
+syncSliders();
+syncSwatches();
+syncSizes();
+syncBg();
+syncCarousel();
+const key = S.aspect.join(':') + 'x' + slidesN();
+if (lastAspect !== key) {
+lastAspect = key;
+fit();
+buildTemplates();
+}
+else {
+document.querySelectorAll('.thumb').forEach((t, i) => t.setAttribute('aria-pressed', S.tpl === i));
+draw();
+}
+}
+const bridge = window.AndroidBridge || null;
+let exW = 2160, exF = 'jpg';
+function exDims() { const [a, b] = S.aspect; const W = exW, H = Math.round(W * b / a); return [W, H]; }
+function syncExport() {
+document.querySelectorAll('#qSeg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === exW));
+document.querySelectorAll('#fSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === exF));
+const [W, H] = exDims(), n = slidesN();
+$('#exMeta').textContent = n > 1 ? `${n} slides · ${W} × ${H} px each · ${exF.toUpperCase()}` : `${W} × ${H} px · ${exF.toUpperCase()}`;
+prepared = null;
+$('#saveBtn').textContent = saveLabel();
+}
+document.querySelectorAll('#qSeg button').forEach(b => b.onclick = () => { exW = +b.dataset.w; syncExport(); });
+document.querySelectorAll('#fSeg button').forEach(b => b.onclick = () => { exF = b.dataset.f; syncExport(); });
+$('#exportBtn').onclick = () => {
+if (!leaves(S.tree).some(l => l.photo)) {
+toast('Add a photo first');
+return;
+}
+$('#shareBtn').hidden = true;
+$('#saveBtn').disabled = false;
+syncExport();
+$('#exportSheet').hidden = false;
+};
+$('#exportSheet').addEventListener('click', (e) => { if (e.target.id === 'exportSheet')
+closeSheet(); });
+function closeSheet() { $('#exportSheet').hidden = true; }
+function renderSlide(i) {
+const [W, H] = exDims(), n = slidesN();
+const c = document.createElement('canvas');
+c.width = W;
+c.height = H;
+render(c.getContext('2d'), W * n, H, false, i * W);
+return c;
+}
+const saveLabel = () => slidesN() > 1 ? `Save ${slidesN()} slides to ${bridge ? 'gallery' : 'Photos'}` : `Save to ${bridge ? 'gallery' : 'Photos'}`;
+const CAN_SHARE_FILES = (() => { try {
+return !window.AndroidBridge && !!navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/jpeg' })], 'x.jpg', { type: 'image/jpeg' })] });
+}
+catch (e) {
+return false;
+} })();
+$('#saveBtn').onclick = async () => {
+const btn = $('#saveBtn'), n = slidesN();
+if (prepared) {
+const files = prepared;
+try {
+await navigator.share({ files });
+prepared = null;
+onSaved();
+}
+catch (err) {
+if (err && err.name === 'AbortError')
+return;
+prepared = null;
+btn.textContent = saveLabel();
+toast('Could not save. Try again.');
+}
+return;
+}
+btn.disabled = true;
+btn.textContent = 'Saving…';
+await new Promise(r => setTimeout(r, 30));
+try {
+const mime = exF === 'png' ? 'image/png' : 'image/jpeg';
+const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+for (let i = 0; i < n; i++) {
+if (n > 1)
+btn.textContent = `Saving ${i + 1} of ${n}…`;
+const c = renderSlide(i);
+const blob = await new Promise(r => c.toBlob(r, mime, 0.95));
+c.width = c.height = 0;
+const name = 'Framd_' + stamp + (n > 1 ? `_${i + 1}of${n}` : '') + '.' + exF;
+if (CAN_SHARE_FILES) {
+(prepared ||= []).push(new File([blob], name, { type: mime }));
+}
+else if (bridge) {
+const b64 = await blobToB64(blob);
+const res = bridge.saveImage(b64, mime, name);
+if (res === 'perm') {
+btn.textContent = 'Allow access, then tap Save again';
+btn.disabled = false;
+return;
+}
+if (res !== 'ok')
+throw new Error(res);
+}
+else {
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+}
+if (!CAN_SHARE_FILES)
+await new Promise(r => setTimeout(r, 120));
+}
+if (CAN_SHARE_FILES) {
+btn.disabled = false;
+btn.textContent = n > 1 ? `Ready — tap to save ${n} photos` : 'Ready — tap to save';
+return;
+}
+onSaved();
+}
+catch (err) {
+prepared = null;
+btn.disabled = false;
+btn.textContent = saveLabel();
+toast('Could not save. Try again.');
+}
+};
+function onSaved() {
+const n = slidesN(), btn = $('#saveBtn');
+btn.textContent = !bridge ? (n > 1 ? `${n} slides saved` : 'Saved') : (n > 1 ? `${n} slides saved to Pictures/Framd` : 'Saved to Pictures/Framd');
+toast(n > 1 ? `Carousel saved — ${n} photos, in order` : 'Saved to your gallery');
+if (n === 1 && bridge && bridge.canShare && bridge.canShare())
+$('#shareBtn').hidden = false;
+}
+window.onNativeSaved = (res) => { if (res === 'ok' && slidesN() === 1)
+onSaved();
+else if (res === 'ok') {
+$('#saveBtn').disabled = false;
+$('#saveBtn').textContent = saveLabel();
+toast('Access allowed — tap Save again');
+}
+else {
+$('#saveBtn').disabled = false;
+$('#saveBtn').textContent = saveLabel();
+toast('Permission is needed to save photos');
+} };
+$('#shareBtn').onclick = () => { if (bridge && bridge.shareLast)
+bridge.shareLast(); };
+function blobToB64(blob) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(blob); }); }
+let toastT = 0;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+function hideHint() { $('#hint').classList.add('off'); }
+window.handleBack = () => {
+if (!$('#exportSheet').hidden) {
+closeSheet();
+return true;
+}
+if (swapMode) {
+setSwap(false);
+draw();
+return true;
+}
+if (sel) {
+sel = null;
+syncFrame();
+draw();
+return true;
+}
+return false;
+};
+window.addEventListener('resize', fit);
+buildSwatches('#bgRow', BG, 'bg');
+buildSwatches('#bdRow', BD, 'bd');
+buildSizes();
+buildCarousel();
+buildFx();
+syncAll();
+fit();
+buildTemplates();
+syncExport();</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}</script></body></html>
