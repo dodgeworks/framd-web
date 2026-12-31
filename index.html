@@ -455,88 +455,180 @@ ctx.filter = 'none';
 else
 softDraw(ctx, src, 0, 0, w, h, r);
 }
+function sampleAt(c, px, py, r) {
+const x = c.getContext('2d'), s = Math.max(2, Math.round(r * 2));
+const sx = Math.max(0, Math.min(c.width - s, Math.round(px - s / 2))), sy = Math.max(0, Math.min(c.height - s, Math.round(py - s / 2)));
+const d = x.getImageData(sx, sy, s, s).data;
+let R = 0, G = 0, B = 0, n = 0;
+for (let i = 0; i < d.length; i += 16) {
+R += d[i];
+G += d[i + 1];
+B += d[i + 2];
+n++;
+}
+R /= n;
+G /= n;
+B /= n;
+return { r: R, g: G, b: B, L: (R * .2126 + G * .7152 + B * .0722) / 255 };
+}
+function glowColor(s, white) {
+const mx = Math.max(s.r, s.g, s.b, 1), k = 255 / mx, w = white ?? .3;
+return [s.r * k, s.g * k, s.b * k].map(v => Math.round(v * (1 - w) + 255 * w));
+}
+function brightPeaks(c, cx, cy, radius, max) {
+const bp = brightPass(c, .8), x = bp.getContext('2d'), W = bp.width, H = bp.height, d = x.getImageData(0, 0, W, H).data;
+const cell = Math.max(4, Math.round(Math.min(W, H) / 14)), out = [];
+for (let gy = 0; gy < H; gy += cell)
+for (let gx = 0; gx < W; gx += cell) {
+let best = 0, bx = 0, by = 0;
+for (let yy = gy; yy < Math.min(H, gy + cell); yy++)
+for (let xx = gx; xx < Math.min(W, gx + cell); xx++) {
+const i = (yy * W + xx) * 4, v = Math.max(d[i], d[i + 1], d[i + 2]);
+if (v > best) {
+best = v;
+bx = xx;
+by = yy;
+}
+}
+if (best < 110)
+continue;
+const X = bx / W * c.width, Y = by / H * c.height;
+if (Math.hypot(X - cx, Y - cy) > radius)
+continue;
+const i = (by * W + bx) * 4;
+out.push({ x: X, y: Y, k: best / 255, r: d[i], g: d[i + 1], b: d[i + 2] });
+}
+out.sort((p, q) => q.k - p.k);
+const keep = [];
+for (const p of out) {
+if (keep.every(q => Math.hypot(p.x - q.x, p.y - q.y) > Math.min(c.width, c.height) * .09))
+keep.push(p);
+if (keep.length >= max)
+break;
+}
+return keep;
+}
+function disperse(c, dx, dy) {
+const w = c.width, h = c.height, out = mkc(w, h), ox = out.getContext('2d');
+ox.fillStyle = '#000';
+ox.fillRect(0, 0, w, h);
+ox.globalCompositeOperation = 'lighter';
+for (const [col, k] of [['#f00', 1], ['#0f0', 0], ['#00f', -1]]) {
+const t = mkc(w, h), tx = t.getContext('2d');
+tx.drawImage(c, dx * k, dy * k);
+tx.globalCompositeOperation = 'multiply';
+tx.fillStyle = col;
+tx.fillRect(0, 0, w, h);
+ox.drawImage(t, 0, 0);
+}
+return out;
+}
+function drawStar(gx, x, y, len, col, I, rot, width) {
+gx.save();
+gx.translate(x, y);
+gx.rotate(rot);
+gx.lineCap = 'round';
+const N = 12, [r, g, b] = col;
+for (let i = 0; i < N; i++) {
+const ang = i / N * Math.PI * 2, L = len * (i % 2 ? .45 : 1) * (i % 3 === 0 ? 1.15 : 1);
+const lg = gx.createLinearGradient(0, 0, Math.cos(ang) * L, Math.sin(ang) * L);
+lg.addColorStop(0, `rgba(255,255,255,${I})`);
+lg.addColorStop(.12, `rgba(${r},${g},${b},${I})`);
+lg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+gx.strokeStyle = lg;
+gx.lineWidth = Math.max(1, width * (i % 2 ? .6 : 1));
+gx.beginPath();
+gx.moveTo(0, 0);
+gx.lineTo(Math.cos(ang) * L, Math.sin(ang) * L);
+gx.stroke();
+}
+const cr = len * .16, core = gx.createRadialGradient(0, 0, 0, 0, 0, cr);
+core.addColorStop(0, `rgba(255,255,255,${I})`);
+core.addColorStop(.35, `rgba(${r},${g},${b},${I * .75})`);
+core.addColorStop(1, `rgba(${r},${g},${b},0)`);
+gx.fillStyle = core;
+gx.beginPath();
+gx.arc(0, 0, cr, 0, 7);
+gx.fill();
+gx.restore();
+}
 function prismFx(c, pr) {
 const x = c.getContext('2d'), w = c.width, h = c.height, m = Math.min(w, h);
 const amt = pr.amt / 100, shape = pr.shape, a = (pr.rot || 0) * Math.PI / 180, sz = (pr.size || 100) / 100;
 const cx = (pr.x ?? 50) / 100 * w, cy = (pr.y ?? 50) / 100 * h, nx = Math.cos(a), ny = Math.sin(a), R = Math.hypot(w, h) / 2;
 const D = (Math.abs(w * nx) + Math.abs(h * ny)) / 2;
 const g = mkc(w, h), gx = g.getContext('2d');
-let mode = 'screen', alpha = Math.min(1, amt * 0.95), soft = m * 0.004;
+let mode = 'source-over', alpha = Math.min(1, amt * 0.8), soft = m * 0.003;
 const radial = (stops, r = R) => { const k = gx.createRadialGradient(cx, cy, 0, cx, cy, r); stops.forEach(([o, v]) => k.addColorStop(o, `rgba(0,0,0,${v})`)); return k; };
+const disp = (k) => disperse(c, -ny * k * m, nx * k * m);
 if (shape === 'rainbow') {
-const L = R * 2.4;
-for (const [off, bw, tw] of [[-.2, .07, 0], [0, .11, .06], [.22, .05, -.05]]) {
-gx.save();
-gx.translate(cx, cy);
-gx.rotate(a + tw - Math.PI / 5);
-gx.translate(0, off * m * sz);
-const W = bw * m * sz, lg = gx.createLinearGradient(0, -W / 2, 0, W / 2);
-RAINBOW.forEach((col, i, arr) => lg.addColorStop(i / (arr.length - 1), col));
-gx.globalAlpha = .85;
-gx.fillStyle = lg;
-gx.fillRect(-L / 2, -W / 2, L, W);
-gx.restore();
+const M = mkc(w, h), mx = M.getContext('2d'), L = R * 2.6;
+for (const [off, bw, tw] of [[-.2, .09, 0], [0, .14, .06], [.24, .06, -.05]]) {
+mx.save();
+mx.translate(cx, cy);
+mx.rotate(a + tw - Math.PI / 5);
+mx.translate(0, off * m * sz);
+const W = bw * m * sz, lg = mx.createLinearGradient(0, -W / 2, 0, W / 2);
+lg.addColorStop(0, 'rgba(0,0,0,0)');
+lg.addColorStop(.5, 'rgba(0,0,0,1)');
+lg.addColorStop(1, 'rgba(0,0,0,0)');
+mx.fillStyle = lg;
+mx.fillRect(-L / 2, -W / 2, L, W);
+mx.restore();
 }
-gx.globalCompositeOperation = 'destination-in';
-gx.fillStyle = radial([[0, 1], [.5, .7], [1, 0]], R * 1.1 * sz);
-gx.fillRect(0, 0, w, h);
-gx.globalCompositeOperation = 'source-over';
-const t = mkc(w, h);
-blurOnto(t.getContext('2d'), g, w, h, m * 0.025);
-gx.clearRect(0, 0, w, h);
-gx.drawImage(t, 0, 0);
-alpha = Math.min(1, amt * 1.1);
-soft = 0;
-}
-else if (shape === 'star') {
-gx.translate(cx, cy);
-gx.rotate(a);
-gx.globalCompositeOperation = 'lighter';
-gx.lineCap = 'round';
-const N = 16;
-for (let i = 0; i < N; i++) {
-const ang = i / N * Math.PI * 2, L = m * sz * (i % 2 ? .32 : .62) * (i % 4 === 0 ? 1.25 : 1);
-const lg = gx.createLinearGradient(0, 0, Math.cos(ang) * L, Math.sin(ang) * L);
-const col = i % 3 === 0 ? RAINBOW[(i / 3 | 0) % RAINBOW.length] : '#ffffff';
-lg.addColorStop(0, col);
-lg.addColorStop(1, 'rgba(255,255,255,0)');
-gx.strokeStyle = lg;
-gx.lineWidth = Math.max(1, m * 0.0045 * sz * (i % 2 ? .7 : 1));
-gx.beginPath();
-gx.moveTo(0, 0);
-gx.lineTo(Math.cos(ang) * L, Math.sin(ang) * L);
-gx.stroke();
-}
-const core = gx.createRadialGradient(0, 0, 0, 0, 0, m * .09 * sz);
-core.addColorStop(0, 'rgba(255,255,255,1)');
-core.addColorStop(.3, 'rgba(255,250,235,.7)');
-core.addColorStop(1, 'rgba(255,240,220,0)');
-gx.fillStyle = core;
-gx.beginPath();
-gx.arc(0, 0, m * .09 * sz, 0, 7);
-gx.fill();
-gx.setTransform(1, 0, 0, 1, 0, 0);
-alpha = Math.min(1, amt * 1.2);
-soft = m * 0.0015;
-}
-else if (shape === 'echo') {
-for (let k = 6; k >= 1; k--) {
-gx.globalAlpha = .62 * (1 - k / 7.5);
-gx.drawImage(c, nx * k * m * .075 * sz, ny * k * m * .075 * sz);
-}
+mx.globalCompositeOperation = 'destination-in';
+mx.fillStyle = radial([[0, 1], [.55, .8], [1, 0]], R * 1.15 * sz);
+mx.fillRect(0, 0, w, h);
+const Dp = disperse(c, Math.cos(a - Math.PI / 5 + Math.PI / 2) * m * .03 * sz, Math.sin(a - Math.PI / 5 + Math.PI / 2) * m * .03 * sz);
+gx.drawImage(Dp, 0, 0);
+gx.globalCompositeOperation = 'screen';
+gx.globalAlpha = .55;
+gx.drawImage(Dp, 0, 0);
 gx.globalAlpha = 1;
-mode = 'lighten';
+gx.globalCompositeOperation = 'source-over';
+rainbowOver(gx, w, h, a - Math.PI / 5 + Math.PI / 2, .45);
+gx.globalCompositeOperation = 'destination-in';
+gx.drawImage(M, 0, 0);
+gx.globalCompositeOperation = 'source-over';
+const bp = brightPass(c, .55), fl = mkc(w, h), fx2 = fl.getContext('2d');
+blurOnto(fx2, bp, w, h, m * .02);
+fx2.globalCompositeOperation = 'destination-in';
+fx2.drawImage(M, 0, 0);
+gx.globalCompositeOperation = 'screen';
+gx.drawImage(fl, 0, 0);
+gx.globalCompositeOperation = 'source-over';
 alpha = Math.min(1, amt * 1.05);
 soft = m * 0.002;
 }
+else if (shape === 'star') {
+const sp = sampleAt(c, cx, cy, m * .02 * sz), I = Math.min(1, .2 + .8 * sp.L);
+drawStar(gx, cx, cy, m * .6 * sz, glowColor(sp, .35), I, a, m * .0048 * sz);
+for (const pk of brightPeaks(c, cx, cy, m * .55 * sz, 7)) {
+if (Math.hypot(pk.x - cx, pk.y - cy) < m * .06)
+continue;
+drawStar(gx, pk.x, pk.y, m * .28 * sz * Math.pow(pk.k, .7), glowColor(pk, .4), Math.min(1, pk.k * 1.1), a, m * .003 * sz);
+}
+mode = 'screen';
+alpha = Math.min(1, amt * 1.3);
+soft = m * 0.0012;
+}
+else if (shape === 'echo') {
+const Dp = disp(.004);
+for (let k = 6; k >= 1; k--) {
+gx.globalAlpha = .7 * (1 - k / 7.5);
+gx.drawImage(Dp, nx * k * m * .075 * sz, ny * k * m * .075 * sz);
+}
+gx.globalAlpha = 1;
+alpha = Math.min(1, amt * 0.75);
+}
 else if (shape === 'ghost') {
-const t = mkc(w, h), tx = t.getContext('2d');
+const Dp = disp(.006), t = mkc(w, h), tx = t.getContext('2d');
 for (const o of [-1, 1]) {
-tx.globalAlpha = .55;
-tx.drawImage(c, nx * o * m * .24 * sz, ny * o * m * .24 * sz);
+tx.globalAlpha = .6;
+tx.drawImage(Dp, nx * o * m * .24 * sz, ny * o * m * .24 * sz);
 }
 blurOnto(gx, t, w, h, m * 0.012);
-alpha = Math.min(1, amt * 0.9);
+alpha = Math.min(1, amt * 0.6);
 soft = 0;
 }
 else if (shape === 'ring') {
@@ -552,12 +644,11 @@ gx.drawImage(c, 0, 0);
 gx.restore();
 }
 }
-rainbowOver(gx, w, h, a, .35, true);
+rainbowOver(gx, w, h, a, .3, true);
 gx.globalCompositeOperation = 'destination-in';
 gx.fillStyle = radial([[0, 0], [.3, 0], [.48, 1], [1, 1]], R * sz);
 gx.fillRect(0, 0, w, h);
 gx.globalCompositeOperation = 'source-over';
-mode = 'source-over';
 alpha = Math.min(1, amt * 1.05);
 soft = 0;
 }
@@ -567,13 +658,12 @@ tx.translate(cx, cy);
 tx.scale(1.1, 1.1);
 tx.rotate(a * 0.1);
 tx.translate(-cx, -cy);
-tx.drawImage(c, 0, 0);
+tx.drawImage(disp(.006), 0, 0);
 blurOnto(gx, t, w, h, m * 0.055);
 gx.globalCompositeOperation = 'destination-in';
 gx.fillStyle = radial([[0, 0], [.28, 0], [.55, 1], [1, 1]], R * sz);
 gx.fillRect(0, 0, w, h);
 gx.globalCompositeOperation = 'source-over';
-mode = 'source-over';
 alpha = Math.min(1, amt * 1.05);
 soft = 0;
 }
@@ -584,88 +674,90 @@ tx.rotate(a);
 tx.scale(-1.5, 1.15);
 tx.rotate(-a);
 tx.translate(-cx, -cy);
-tx.drawImage(c, 0, 0);
+tx.drawImage(disp(.01), 0, 0);
 blurOnto(gx, t, w, h, m * 0.05);
+gx.globalCompositeOperation = 'screen';
+gx.globalAlpha = .35;
+gx.drawImage(g, 0, 0);
+gx.globalAlpha = 1;
 const lg = gx.createLinearGradient(cx - nx * D * 1.1 * sz, cy - ny * D * 1.1 * sz, cx - nx * D * .05, cy - ny * D * .05);
 lg.addColorStop(0, 'rgba(0,0,0,1)');
-lg.addColorStop(.55, 'rgba(0,0,0,.7)');
+lg.addColorStop(.55, 'rgba(0,0,0,.75)');
 lg.addColorStop(1, 'rgba(0,0,0,0)');
 gx.globalCompositeOperation = 'destination-in';
 gx.fillStyle = lg;
 gx.fillRect(0, 0, w, h);
 gx.globalCompositeOperation = 'source-over';
-gx.globalCompositeOperation = 'lighter';
-gx.globalAlpha = .6;
-gx.drawImage(g, 0, 0);
-gx.globalAlpha = 1;
-gx.globalCompositeOperation = 'source-over';
-alpha = Math.min(1, amt * 1.3);
+alpha = Math.min(1, amt * 1.1);
 soft = 0;
 }
 else if (shape === 'mirror') {
 const px = cx - nx * 0.4 * D * sz, py = cy - ny * 0.4 * D * sz, k = 2 * (px * nx + py * ny);
 gx.setTransform(1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, k * nx, k * ny);
-gx.drawImage(c, 0, 0);
+gx.drawImage(disp(.006), 0, 0);
 gx.setTransform(1, 0, 0, 1, 0, 0);
 gx.globalCompositeOperation = 'destination-over';
 gx.drawImage(c, 0, 0);
 gx.globalCompositeOperation = 'source-over';
-rainbowOver(gx, w, h, a + .4, .9);
+rainbowOver(gx, w, h, a + .4, .5);
 const mk = gx.createLinearGradient(px - nx * .6 * D, py - ny * .6 * D, px + nx * .64 * D, py + ny * .64 * D);
 mk.addColorStop(0, 'rgba(0,0,0,.95)');
-mk.addColorStop(.4, 'rgba(0,0,0,.5)');
+mk.addColorStop(.4, 'rgba(0,0,0,.6)');
 mk.addColorStop(1, 'rgba(0,0,0,0)');
 maskIn(gx, mk, w, h);
+alpha = Math.min(1, amt * 0.85);
 }
 else if (shape === 'halo') {
 gx.translate(cx, cy);
 gx.rotate(a + Math.PI);
 gx.scale(1.22, 1.22);
-gx.drawImage(c, -w / 2, -h / 2);
+gx.drawImage(disp(.008), -w / 2, -h / 2);
 gx.setTransform(1, 0, 0, 1, 0, 0);
-rainbowOver(gx, w, h, a, .95, true);
-maskIn(gx, radial([[0, 0], [.42, 0], [.62, .95], [.8, .55], [1, 0]], R * sz), w, h);
+rainbowOver(gx, w, h, a, .5, true);
+maskIn(gx, radial([[0, 0], [.42, 0], [.62, .95], [.8, .6], [1, 0]], R * sz), w, h);
+alpha = Math.min(1, amt * 0.8);
 }
 else if (shape === 'kaleido') {
+const Dp = disp(.006);
 for (let i = 1; i <= 3; i++) {
 gx.save();
-gx.globalAlpha = .5;
+gx.globalAlpha = .45;
 gx.translate(cx, cy);
 gx.rotate(a + i * Math.PI * 2 / 3.4);
 gx.scale(1.12 * sz, 1.12 * sz);
-gx.drawImage(c, -w / 2, -h / 2);
+gx.drawImage(Dp, -w / 2, -h / 2);
 gx.restore();
 }
-rainbowOver(gx, w, h, a, .7, true);
-maskIn(gx, radial([[0, .15], [.5, .7], [1, .95]]), w, h);
-alpha = Math.min(1, amt * 0.85);
+rainbowOver(gx, w, h, a, .4, true);
+maskIn(gx, radial([[0, .1], [.5, .6], [1, .9]]), w, h);
+alpha = Math.min(1, amt * 0.7);
 }
 else if (shape === 'split') {
-gx.globalCompositeOperation = 'lighten';
-for (const [o, al] of [[-.26, .35], [-.13, .6], [.13, .6], [.26, .35]]) {
+const Dp = disp(.005);
+for (const [o, al] of [[-.26, .3], [-.13, .5], [.13, .5], [.26, .3]]) {
 gx.globalAlpha = al;
-gx.drawImage(c, nx * o * D * sz, ny * o * D * sz);
+gx.drawImage(Dp, nx * o * D * sz, ny * o * D * sz);
 }
 gx.globalAlpha = 1;
-gx.globalCompositeOperation = 'source-over';
-rainbowOver(gx, w, h, a + Math.PI / 2, .75);
+rainbowOver(gx, w, h, a + Math.PI / 2, .4);
 alpha = Math.min(1, amt * 0.7);
 }
 else if (shape === 'tunnel') {
-for (const [sc, al] of [[.84, .7], [.68, .55], [.53, .4]]) {
+const Dp = disp(.005);
+for (const [sc, al] of [[.84, .6], [.68, .5], [.53, .4]]) {
 gx.save();
 gx.globalAlpha = al;
 gx.translate(cx, cy);
 gx.rotate(a * (1 - sc));
 gx.scale(sc * sz, sc * sz);
-gx.drawImage(c, -cx, -cy);
+gx.drawImage(Dp, -cx, -cy);
 gx.restore();
 }
-rainbowOver(gx, w, h, a, .55, true);
-alpha = Math.min(1, amt * 0.75);
+rainbowOver(gx, w, h, a, .35, true);
+alpha = Math.min(1, amt * 0.7);
 }
 else if (shape === 'streak') {
-const bp = brightPass(c, .5), S = Math.ceil(Math.hypot(w, h));
+const bp = brightPass(c, .78), S = Math.ceil(Math.hypot(w, h));
 const r1 = mkc(S / 4, S / 4), r1x = r1.getContext('2d');
 r1x.fillStyle = '#000';
 r1x.fillRect(0, 0, r1.width, r1.height);
@@ -678,12 +770,13 @@ sqx.drawImage(r1, 0, 0, 4, r1.height);
 gx.translate(w / 2, h / 2);
 gx.rotate(a);
 gx.globalCompositeOperation = 'lighter';
-for (let i = 0; i < 4; i++)
+for (let i = 0; i < 3; i++)
 gx.drawImage(sq, -S / 2, -S / 2, S, S);
 gx.setTransform(1, 0, 0, 1, 0, 0);
 gx.globalCompositeOperation = 'source-over';
-rainbowOver(gx, w, h, a, 1, false);
-alpha = Math.min(1, amt * 1.6);
+rainbowOver(gx, w, h, a, .5, false);
+mode = 'screen';
+alpha = Math.min(1, amt * 1.25);
 }
 x.save();
 x.globalCompositeOperation = mode;
