@@ -6,7 +6,7 @@
 <meta name="description" content="Framd — photo grids, carousels and blurred backgrounds">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest"><style>:root{--ink:#07070a;--panel:#111216;--panel2:#0c0d10;--raise:#1b1d23;--raise2:#22252c;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#f4f1ea;--mute:#8d8a84;--amber:#ffbe55;--gold-1:#ffd98a;--gold-2:#ffb340;--gold-3:#e8892a;--gold:linear-gradient(135deg,var(--gold-1) 0%,var(--gold-2) 48%,var(--gold-3) 100%);--amber-ink:#1e1200;--danger:#ff6b5e;--glow:0 6px 22px -6px rgba(255,179,64,.55);--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Roboto Mono",monospace;color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html,body{height:100%;margin:0;background:var(--ink);color:var(--text);font:14px/1.4 var(--font);overflow:hidden;user-select:none;-webkit-user-select:none}body{background:radial-gradient(120% 60% at 50% 38%,#15161b 0%,var(--ink) 70%)}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .12s,background .2s,color .2s,box-shadow .2s}button:active:not(:disabled){transform:scale(.96)}button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}header{display:flex;align-items:center;gap:6px;height:62px;padding:0 max(16px,env(safe-area-inset-left,0px));flex:none}.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.brand svg{display:block;filter:drop-shadow(0 4px 12px rgba(255,179,64,.25))}.brand b{font-size:22px;font-weight:800;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 0%,#d9d4ca 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand b i{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:var(--raise);border:1px solid var(--line)}.iconbtn svg{width:19px;height:19px}.iconbtn:disabled{opacity:.28}.export{height:40px;padding:0 18px 0 15px;margin-left:4px;border-radius:20px;background:var(--gold);color:var(--amber-ink);font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:7px;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.45)}.stage{flex:1;min-height:0;display:grid;place-items:center;padding:6px 18px 16px;position:relative}#cv{display:block;touch-action:none;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)}.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(17,18,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);padding:8px 16px;border-radius:20px;font-size:12.5px;color:#cfcac0;white-space:nowrap;pointer-events:none;transition:opacity .3s}.hint.off{opacity:0}.drawer{flex:none;margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:26px;box-shadow:0 -10px 40px -10px rgba(0,0,0,.7);overflow:hidden}.pane{height:150px;overflow-y:auto;overflow-x:hidden;padding:16px 16px 10px}.pane[hidden]{display:none!important}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}.tab{height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.tab[aria-selected=true]{color:var(--gold-2);background:linear-gradient(180deg,rgba(255,190,85,.14),rgba(255,190,85,.04));box-shadow:inset 0 0 0 1px rgba(255,190,85,.22)}.tab svg{width:22px;height:22px}.row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.thumb{flex:none;border-radius:14px;padding:6px;background:var(--raise);border:1px solid var(--line)}.thumb[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold-2),var(--glow);background:var(--raise2)}.thumb canvas{display:block}.gridctl{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--mute);font-size:12.5px;font-weight:600}.step{display:flex;align-items:center;background:var(--raise);border:1px solid var(--line);border-radius:14px}.step button{width:34px;height:34px;font-size:18px;line-height:1;color:var(--gold-2)}.step span{min-width:16px;text-align:center;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}.chip{height:36px;padding:0 13px;white-space:nowrap;border-radius:18px;background:rgba(255,190,85,.12);color:var(--gold-1);border:1px solid rgba(255,190,85,.3);font-weight:700;font-size:12.5px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.act{height:58px;border-radius:16px;background:var(--raise);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;color:var(--text)}.act svg{width:20px;height:20px}.act:disabled{opacity:.28}.act.on{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.act.danger{color:var(--danger);background:rgba(255,107,94,.08);border-color:rgba(255,107,94,.2)}.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;line-height:1.6}.sl{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:10px;height:34px}.sl label{font-size:12.5px;font-weight:600;color:var(--mute)}.sl output{font:600 12px var(--mono);color:var(--gold-1);text-align:right}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold-1),var(--gold-3)) 0/var(--p,0%) 100% no-repeat,rgba(255,255,255,.09)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9px;border:4px solid var(--gold-2);box-shadow:0 2px 10px rgba(255,179,64,.5)}.swrow{display:flex;align-items:center;gap:9px;height:42px}.swrow>span{font-size:12.5px;font-weight:600;color:var(--mute);width:78px;flex:none}.sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);flex:none}.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--gold-2)}.swpick{position:relative;width:28px;height:28px;border-radius:50%;flex:none;background:conic-gradient(#ff5f5f,#ffd65f,#5fff8a,#5fd5ff,#8a5fff,#ff5fd0,#ff5f5f);border:1px solid var(--line2);overflow:hidden}.swpick input{position:absolute;inset:-8px;opacity:0;width:44px;height:44px}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.size{height:88px;border-radius:16px;background:var(--raise);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line)}.size[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold-2),var(--glow);color:var(--gold-1)}.size b{font-size:12px;font-weight:700}.size small{font-size:10.5px;color:var(--mute);margin-top:-5px}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;z-index:20}.sheet{width:100%;background:linear-gradient(180deg,#15161b,#0d0e11);border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line2)}.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 16px}.sheet h2{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}.seg button{height:40px;border-radius:12px;font-weight:700;font-size:13px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--raise2);color:var(--gold-1);box-shadow:inset 0 0 0 1px rgba(255,190,85,.3)}.meta{font:12px var(--mono);color:var(--mute);margin:2px 0 16px}.big{width:100%;height:54px;border-radius:18px;background:var(--gold);color:var(--amber-ink);font-weight:800;font-size:15.5px;margin-bottom:10px;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.45)}.big.alt{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}.big:disabled{opacity:.5}.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);background:rgba(244,241,234,.96);color:#111;padding:10px 18px;border-radius:22px;font-weight:700;font-size:13px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}.toast.show{opacity:1;transform:translate(-50%,0)}.stage.scroll{display:block;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;scroll-behavior:smooth}.stage.scroll::-webkit-scrollbar{display:none}.stage.scroll #cv{display:inline-block;vertical-align:top}.slidenav{flex:none;display:flex;gap:6px;justify-content:center;align-items:center;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}.slidenav::-webkit-scrollbar{display:none}.pill{flex:none;min-width:34px;height:30px;padding:0 11px;border-radius:15px;background:var(--raise);border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:12px}.pill[aria-pressed=true]{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.cnt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.cnt::-webkit-scrollbar{display:none}.cnt button{flex:none;min-width:46px;height:42px;padding:0 12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--text)}.cnt button[aria-pressed=true]{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.cnote{margin:8px 2px 0;color:var(--mute);font-size:12.5px;line-height:1.55}.cnote b{color:var(--gold-1);font-weight:700}.bgseg{display:grid;grid-template-columns:1fr 1fr;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:3px;margin-bottom:10px}.bgseg button{height:34px;border-radius:11px;font-weight:700;font-size:12.5px;color:var(--mute)}.bgseg button[aria-pressed=true]{background:var(--raise2);color:var(--gold-1);box-shadow:inset 0 0 0 1px rgba(255,190,85,.3)}.bgbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.bgbtns button{height:40px;border-radius:13px;background:var(--raise);border:1px solid var(--line);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px}.bgbtns button svg{width:17px;height:17px;color:var(--gold-2)}.bgbtns button:disabled{opacity:.3}.fx{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.fx::-webkit-scrollbar{display:none}.fx button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--mute)}.fx canvas{display:block;width:56px;height:56px;border-radius:14px;border:1px solid var(--line)}.fx button[aria-pressed=true]{color:var(--gold-1)}.fx button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--gold-2),var(--glow);border-color:transparent}.sec{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px;font-weight:700}.sec:first-child{margin-top:0}.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:700}</style></head><body><div class="app"><header><div class="brand"><svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#ffb340"/><stop offset="1" stop-color="#e8892a"/></linearGradient></defs><rect x="2" y="2" width="104" height="104" rx="28" fill="#000" stroke="rgba(255,190,85,.35)" stroke-width="2"/><rect x="33" y="27" width="15" height="54" rx="5" fill="url(#lg)"/><rect x="52" y="27" width="24" height="15" rx="5" fill="url(#lg)"/><rect x="52" y="46" width="17" height="14" rx="5" fill="url(#lg)"/></svg><b>Fram<i>d</i></b></div><button class="iconbtn" id="undo" aria-label="Undo" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="iconbtn" id="redo" aria-label="Redo" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="export" id="exportBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button></header><div class="stage" id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Tap a frame to add a photo</div></div><div class="slidenav" id="slideNav" hidden></div><div class="drawer"><section class="pane" id="p-layout"><div class="row" id="templates"></div><div class="gridctl"><span>Grid</span><div class="step"><button id="rm" aria-label="Fewer rows">−</button><span id="rv">2</span><button id="rp" aria-label="More rows">+</button></div><span>×</span><div class="step"><button id="cm" aria-label="Fewer columns">−</button><span id="cvv">2</span><button id="cp" aria-label="More columns">+</button></div><button class="chip" id="fillBtn" style="margin-left:auto">Add photos</button></div></section><section class="pane" id="p-frame" hidden><div class="empty" id="frameEmpty">Tap a frame on the canvas to edit it.<br>Drag the gaps between frames to resize them.</div><div id="frameTools" hidden><div class="actions"><button class="act" id="aPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="aPhotoL">Photo</span></button><button class="act" id="aSplitV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18"/></svg>Split ‖</button><button class="act" id="aSplitH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/></svg>Split =</button><button class="act" id="aSwap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>Swap</button><button class="act" id="aFit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>Reset</button><button class="act" id="aFlip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7 3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>Flip</button><button class="act" id="aClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Remove</button><button class="act danger" id="aDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>Delete</button></div></div></section><section class="pane" id="p-style" hidden><p class="sec">Background</p><div class="bgseg"><button id="bgmColor" aria-pressed="true">Color</button><button id="bgmPhoto" aria-pressed="false">Photo</button></div><div class="swrow" id="bgRow"><span>Color</span></div><div id="bgPhotoBox" hidden><div class="bgbtns"><button id="bgChoose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="bgChooseL">Choose photo</span></button><button id="bgUseGrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>From grid</button></div><div class="fx" id="fxRow"></div><div class="sl"><label for="bBlur">Blur</label><input type="range" id="bBlur" min="0" max="100" step="1"><output id="oBlur"></output></div><div class="sl"><label for="bGrain">Grain</label><input type="range" id="bGrain" min="0" max="100" step="1"><output id="oGrain"></output></div><div class="sl"><label for="bNoise">Noise</label><input type="range" id="bNoise" min="0" max="100" step="1"><output id="oNoise"></output></div><div class="sl"><label for="bDim">Darken</label><input type="range" id="bDim" min="0" max="80" step="1"><output id="oDim"></output></div><div class="sl"><label for="bSat">Color</label><input type="range" id="bSat" min="0" max="200" step="1"><output id="oSat"></output></div><div class="sl"><label for="bVig">Vignette</label><input type="range" id="bVig" min="0" max="100" step="1"><output id="oVig"></output></div></div><p class="sec">Frames</p><div class="sl"><label for="sGap">Spacing</label><input type="range" id="sGap" min="0" max="80" step="1"><output id="oGap"></output></div><div class="sl"><label for="sMargin">Margin</label><input type="range" id="sMargin" min="0" max="120" step="1"><output id="oMargin"></output></div><div class="sl"><label for="sRadius">Corners</label><input type="range" id="sRadius" min="0" max="150" step="1"><output id="oRadius"></output></div><div class="sl"><label for="sBorder">Border</label><input type="range" id="sBorder" min="0" max="40" step="1"><output id="oBorder"></output></div><div class="swrow" id="bdRow"><span>Border color</span></div></section><section class="pane" id="p-size" hidden><div class="sizes" id="sizes"></div></section><section class="pane" id="p-carousel" hidden><p class="lbl">Carousel slides</p><div class="cnt" id="cntRow"></div><p class="cnote" id="cNote"></p></section><nav class="tabs" role="tablist"><button class="tab" role="tab" data-p="p-layout" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Layout</button><button class="tab" role="tab" data-p="p-frame" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Frame</button><button class="tab" role="tab" data-p="p-style" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Style</button><button class="tab" role="tab" data-p="p-size" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>Size</button><button class="tab" role="tab" data-p="p-carousel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 6v12M20 6v12"/></svg>Carousel</button></nav></div></div><input type="file" id="file" accept="image/*" multiple hidden><div class="toast" id="toast"></div><div class="scrim" id="exportSheet" hidden><div class="sheet"><div class="grab"></div><h2>Export</h2><p class="lbl">Quality</p><div class="seg" id="qSeg"><button data-w="1080">HD</button><button data-w="2160" aria-pressed="true">2K</button><button data-w="3240">Max</button></div><p class="lbl">Format</p><div class="seg" id="fSeg"><button data-f="jpg" aria-pressed="true">JPG</button><button data-f="png">PNG</button></div><div class="meta" id="exMeta"></div><button class="big" id="saveBtn">Save to gallery</button><button class="big alt" id="shareBtn" hidden>Share</button></div></div><script>"use strict";
+<link rel="manifest" href="manifest.webmanifest"><style>:root{--ink:#07070a;--panel:#111216;--panel2:#0c0d10;--raise:#1b1d23;--raise2:#22252c;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#f4f1ea;--mute:#8d8a84;--amber:#ffbe55;--gold-1:#ffd98a;--gold-2:#ffb340;--gold-3:#e8892a;--gold:linear-gradient(135deg,var(--gold-1) 0%,var(--gold-2) 48%,var(--gold-3) 100%);--amber-ink:#1e1200;--danger:#ff6b5e;--glow:0 6px 22px -6px rgba(255,179,64,.55);--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Roboto Mono",monospace;color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html,body{height:100%;margin:0;background:var(--ink);color:var(--text);font:14px/1.4 var(--font);overflow:hidden;user-select:none;-webkit-user-select:none}body{background:radial-gradient(120% 60% at 50% 38%,#15161b 0%,var(--ink) 70%)}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;transition:transform .12s,background .2s,color .2s,box-shadow .2s}button:active:not(:disabled){transform:scale(.96)}button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}header{display:flex;align-items:center;gap:6px;height:62px;padding:0 max(16px,env(safe-area-inset-left,0px));flex:none}.brand{display:flex;align-items:center;gap:10px;margin-right:auto}.brand svg{display:block;filter:drop-shadow(0 4px 12px rgba(255,179,64,.25))}.brand b{font-size:22px;font-weight:800;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 0%,#d9d4ca 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.brand b i{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:var(--raise);border:1px solid var(--line)}.iconbtn svg{width:19px;height:19px}.iconbtn:disabled{opacity:.28}.export{height:40px;padding:0 18px 0 15px;margin-left:4px;border-radius:20px;background:var(--gold);color:var(--amber-ink);font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:7px;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.45)}.stage{flex:1;min-height:0;display:grid;place-items:center;padding:6px 18px 16px;position:relative}#cv{display:block;touch-action:none;box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)}.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(17,18,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);padding:8px 16px;border-radius:20px;font-size:12.5px;color:#cfcac0;white-space:nowrap;pointer-events:none;transition:opacity .3s}.hint.off{opacity:0}.drawer{flex:none;margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:26px;box-shadow:0 -10px 40px -10px rgba(0,0,0,.7);overflow:hidden}.pane{height:150px;overflow-y:auto;overflow-x:hidden;padding:16px 16px 10px}.pane[hidden]{display:none!important}.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:6px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}.tab{height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font-size:8.8px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}.tab[aria-selected=true]{color:var(--gold-2);background:linear-gradient(180deg,rgba(255,190,85,.14),rgba(255,190,85,.04));box-shadow:inset 0 0 0 1px rgba(255,190,85,.22)}.tab svg{width:22px;height:22px}.row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.thumb{flex:none;border-radius:14px;padding:6px;background:var(--raise);border:1px solid var(--line)}.thumb[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold-2),var(--glow);background:var(--raise2)}.thumb canvas{display:block}.gridctl{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--mute);font-size:12.5px;font-weight:600}.step{display:flex;align-items:center;background:var(--raise);border:1px solid var(--line);border-radius:14px}.step button{width:34px;height:34px;font-size:18px;line-height:1;color:var(--gold-2)}.step span{min-width:16px;text-align:center;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}.chip{height:36px;padding:0 13px;white-space:nowrap;border-radius:18px;background:rgba(255,190,85,.12);color:var(--gold-1);border:1px solid rgba(255,190,85,.3);font-weight:700;font-size:12.5px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.act{height:58px;border-radius:16px;background:var(--raise);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;color:var(--text)}.act svg{width:20px;height:20px}.act:disabled{opacity:.28}.act.on{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.act.danger{color:var(--danger);background:rgba(255,107,94,.08);border-color:rgba(255,107,94,.2)}.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;line-height:1.6}.sl{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:10px;height:34px}.sl label{font-size:12.5px;font-weight:600;color:var(--mute)}.sl output{font:600 12px var(--mono);color:var(--gold-1);text-align:right}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold-1),var(--gold-3)) 0/var(--p,0%) 100% no-repeat,rgba(255,255,255,.09)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9px;border:4px solid var(--gold-2);box-shadow:0 2px 10px rgba(255,179,64,.5)}.swrow{display:flex;align-items:center;gap:9px;height:42px}.swrow>span{font-size:12.5px;font-weight:600;color:var(--mute);width:78px;flex:none}.sw{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);flex:none}.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--gold-2)}.swpick{position:relative;width:28px;height:28px;border-radius:50%;flex:none;background:conic-gradient(#ff5f5f,#ffd65f,#5fff8a,#5fd5ff,#8a5fff,#ff5fd0,#ff5f5f);border:1px solid var(--line2);overflow:hidden}.swpick input{position:absolute;inset:-8px;opacity:0;width:44px;height:44px}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.size{height:88px;border-radius:16px;background:var(--raise);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line)}.size[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold-2),var(--glow);color:var(--gold-1)}.size b{font-size:12px;font-weight:700}.size small{font-size:10.5px;color:var(--mute);margin-top:-5px}.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;z-index:20}.sheet{width:100%;background:linear-gradient(180deg,#15161b,#0d0e11);border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line2)}.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin:0 auto 16px}.sheet h2{margin:0 0 16px;font-size:20px;font-weight:800;letter-spacing:-.02em}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raise);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}.seg button{height:40px;border-radius:12px;font-weight:700;font-size:13px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--raise2);color:var(--gold-1);box-shadow:inset 0 0 0 1px rgba(255,190,85,.3)}.meta{font:12px var(--mono);color:var(--mute);margin:2px 0 16px}.big{width:100%;height:54px;border-radius:18px;background:var(--gold);color:var(--amber-ink);font-weight:800;font-size:15.5px;margin-bottom:10px;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.45)}.big.alt{background:var(--raise);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}.big:disabled{opacity:.5}.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-10px);background:rgba(244,241,234,.96);color:#111;padding:10px 18px;border-radius:22px;font-weight:700;font-size:13px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}.toast.show{opacity:1;transform:translate(-50%,0)}.stage.scroll{display:block;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;scroll-behavior:smooth}.stage.scroll::-webkit-scrollbar{display:none}.stage.scroll #cv{display:inline-block;vertical-align:top}.slidenav{flex:none;display:flex;gap:6px;justify-content:center;align-items:center;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}.slidenav::-webkit-scrollbar{display:none}.pill{flex:none;min-width:34px;height:30px;padding:0 11px;border-radius:15px;background:var(--raise);border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:12px}.pill[aria-pressed=true]{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.cnt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.cnt::-webkit-scrollbar{display:none}.cnt button{flex:none;min-width:46px;height:42px;padding:0 12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--text)}.cnt button[aria-pressed=true]{background:var(--gold);color:var(--amber-ink);border-color:transparent;box-shadow:var(--glow)}.cnote{margin:8px 2px 0;color:var(--mute);font-size:12.5px;line-height:1.55}.cnote b{color:var(--gold-1);font-weight:700}.bgseg{display:grid;grid-template-columns:1fr 1fr;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:3px;margin-bottom:10px}.bgseg button{height:34px;border-radius:11px;font-weight:700;font-size:12.5px;color:var(--mute)}.bgseg button[aria-pressed=true]{background:var(--raise2);color:var(--gold-1);box-shadow:inset 0 0 0 1px rgba(255,190,85,.3)}.bgbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.bgbtns button{height:40px;border-radius:13px;background:var(--raise);border:1px solid var(--line);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px}.bgbtns button svg{width:17px;height:17px;color:var(--gold-2)}.bgbtns button:disabled{opacity:.3}.fx{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.fx::-webkit-scrollbar{display:none}.fx button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--mute)}.fx canvas{display:block;width:56px;height:56px;border-radius:14px;border:1px solid var(--line)}.fx button[aria-pressed=true]{color:var(--gold-1)}.fx button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--gold-2),var(--glow);border-color:transparent}.sec{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px;font-weight:700}.sec:first-child{margin-top:0}.fxbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fxbtns button{height:38px;border-radius:13px;background:var(--raise);border:1px solid var(--line);font-weight:700;font-size:12.5px}.sl.wide{grid-template-columns:78px 1fr 40px}.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:700}</style></head><body><div class="app"><header><div class="brand"><svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#ffb340"/><stop offset="1" stop-color="#e8892a"/></linearGradient></defs><rect x="2" y="2" width="104" height="104" rx="28" fill="#000" stroke="rgba(255,190,85,.35)" stroke-width="2"/><rect x="33" y="27" width="15" height="54" rx="5" fill="url(#lg)"/><rect x="52" y="27" width="24" height="15" rx="5" fill="url(#lg)"/><rect x="52" y="46" width="17" height="14" rx="5" fill="url(#lg)"/></svg><b>Fram<i>d</i></b></div><button class="iconbtn" id="undo" aria-label="Undo" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="iconbtn" id="redo" aria-label="Redo" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="export" id="exportBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button></header><div class="stage" id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Tap a frame to add a photo</div></div><div class="slidenav" id="slideNav" hidden></div><div class="drawer"><section class="pane" id="p-layout"><div class="row" id="templates"></div><div class="gridctl"><span>Grid</span><div class="step"><button id="rm" aria-label="Fewer rows">−</button><span id="rv">2</span><button id="rp" aria-label="More rows">+</button></div><span>×</span><div class="step"><button id="cm" aria-label="Fewer columns">−</button><span id="cvv">2</span><button id="cp" aria-label="More columns">+</button></div><button class="chip" id="fillBtn" style="margin-left:auto">Add photos</button></div></section><section class="pane" id="p-frame" hidden><div class="empty" id="frameEmpty">Tap a frame on the canvas to edit it.<br>Drag the gaps between frames to resize them.</div><div id="frameTools" hidden><div class="actions"><button class="act" id="aPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="aPhotoL">Photo</span></button><button class="act" id="aSplitV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18"/></svg>Split ‖</button><button class="act" id="aSplitH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/></svg>Split =</button><button class="act" id="aSwap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>Swap</button><button class="act" id="aFit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>Reset</button><button class="act" id="aFlip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7 3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>Flip</button><button class="act" id="aClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Remove</button><button class="act danger" id="aDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>Delete</button></div></div></section><section class="pane" id="p-fx" hidden><div class="empty" id="fxEmpty">Tap a photo on the canvas<br>to add film effects to it.</div><div id="fxTools" hidden><div class="fx" id="pfxRow"></div><div class="sl"><label for="xGrain">Grain</label><input type="range" id="xGrain" min="0" max="100" step="1"><output id="yGrain"></output></div><div class="sl"><label for="xHal">Halation</label><input type="range" id="xHal" min="0" max="100" step="1"><output id="yHal"></output></div><div class="sl"><label for="xBloom">Bloom</label><input type="range" id="xBloom" min="0" max="100" step="1"><output id="yBloom"></output></div><div class="sl"><label for="xPrism">Prism</label><input type="range" id="xPrism" min="0" max="100" step="1"><output id="yPrism"></output></div><div class="sl"><label for="xChroma">Chromatic</label><input type="range" id="xChroma" min="0" max="100" step="1"><output id="yChroma"></output></div><div class="sl"><label for="xFade">Fade</label><input type="range" id="xFade" min="0" max="100" step="1"><output id="yFade"></output></div><div class="sl wide"><label for="xWarm">Warmth</label><input type="range" id="xWarm" min="-100" max="100" step="1"><output id="yWarm"></output></div><div class="fxbtns"><button id="fxAll">Apply to all photos</button><button id="fxReset">Reset</button></div></div></section><section class="pane" id="p-style" hidden><p class="sec">Background</p><div class="bgseg"><button id="bgmColor" aria-pressed="true">Color</button><button id="bgmPhoto" aria-pressed="false">Photo</button></div><div class="swrow" id="bgRow"><span>Color</span></div><div id="bgPhotoBox" hidden><div class="bgbtns"><button id="bgChoose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span id="bgChooseL">Choose photo</span></button><button id="bgUseGrid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>From grid</button></div><div class="fx" id="fxRow"></div><div class="sl"><label for="bBlur">Blur</label><input type="range" id="bBlur" min="0" max="100" step="1"><output id="oBlur"></output></div><div class="sl"><label for="bGrain">Grain</label><input type="range" id="bGrain" min="0" max="100" step="1"><output id="oGrain"></output></div><div class="sl"><label for="bNoise">Noise</label><input type="range" id="bNoise" min="0" max="100" step="1"><output id="oNoise"></output></div><div class="sl"><label for="bDim">Darken</label><input type="range" id="bDim" min="0" max="80" step="1"><output id="oDim"></output></div><div class="sl"><label for="bSat">Color</label><input type="range" id="bSat" min="0" max="200" step="1"><output id="oSat"></output></div><div class="sl"><label for="bVig">Vignette</label><input type="range" id="bVig" min="0" max="100" step="1"><output id="oVig"></output></div></div><p class="sec">Frames</p><div class="sl"><label for="sGap">Spacing</label><input type="range" id="sGap" min="0" max="80" step="1"><output id="oGap"></output></div><div class="sl"><label for="sMargin">Margin</label><input type="range" id="sMargin" min="0" max="120" step="1"><output id="oMargin"></output></div><div class="sl"><label for="sRadius">Corners</label><input type="range" id="sRadius" min="0" max="150" step="1"><output id="oRadius"></output></div><div class="sl"><label for="sBorder">Border</label><input type="range" id="sBorder" min="0" max="40" step="1"><output id="oBorder"></output></div><div class="swrow" id="bdRow"><span>Border color</span></div></section><section class="pane" id="p-size" hidden><div class="sizes" id="sizes"></div></section><section class="pane" id="p-carousel" hidden><p class="lbl">Carousel slides</p><div class="cnt" id="cntRow"></div><p class="cnote" id="cNote"></p></section><nav class="tabs" role="tablist"><button class="tab" role="tab" data-p="p-layout" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Layout</button><button class="tab" role="tab" data-p="p-frame" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Frame</button><button class="tab" role="tab" data-p="p-fx" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Effects</button><button class="tab" role="tab" data-p="p-style" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Style</button><button class="tab" role="tab" data-p="p-size" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>Size</button><button class="tab" role="tab" data-p="p-carousel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 6v12M20 6v12"/></svg>Carousel</button></nav></div></div><input type="file" id="file" accept="image/*" multiple hidden><div class="toast" id="toast"></div><div class="scrim" id="exportSheet" hidden><div class="sheet"><div class="grab"></div><h2>Export</h2><p class="lbl">Quality</p><div class="seg" id="qSeg"><button data-w="1080">HD</button><button data-w="2160" aria-pressed="true">2K</button><button data-w="3240">Max</button></div><p class="lbl">Format</p><div class="seg" id="fSeg"><button data-f="jpg" aria-pressed="true">JPG</button><button data-f="png">PNG</button></div><div class="meta" id="exMeta"></div><button class="big" id="saveBtn">Save to gallery</button><button class="big alt" id="shareBtn" hidden>Share</button></div></div><script>"use strict";
 let uid = 1;
 const nid = () => 'n' + (uid++);
 const leaf = (photo = null) => ({ id: nid(), t: 'leaf', photo, s: 1, ox: 0, oy: 0, flip: false });
@@ -298,6 +298,164 @@ if (preview)
 bgCache = { sig, c };
 return c;
 }
+const FX0 = { grain: 0, hal: 0, bloom: 0, prism: 0, chroma: 0, fade: 0, warm: 0 };
+const fxOn = (fx) => !!fx && Object.keys(FX0).some(k => fx[k]);
+const mkc = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
+function brightPass(src, t) {
+const w = Math.max(8, Math.round(src.width / 4)), h = Math.max(8, Math.round(src.height / 4));
+const c = mkc(w, h), x = c.getContext('2d');
+x.imageSmoothingQuality = 'high';
+x.drawImage(src, 0, 0, w, h);
+const d = x.getImageData(0, 0, w, h), a = d.data;
+for (let i = 0; i < a.length; i += 4) {
+const L = (a[i] * .2126 + a[i + 1] * .7152 + a[i + 2] * .0722) / 255;
+let k = Math.max(0, (L - t) / (1 - t));
+k = k * k * (3 - 2 * k);
+a[i] *= k;
+a[i + 1] *= k;
+a[i + 2] *= k;
+a[i + 3] = 255;
+}
+x.putImageData(d, 0, 0);
+return c;
+}
+function blurUp(x, small, w, h, r) {
+if (CANVAS_FILTER) {
+x.filter = `blur(${r.toFixed(1)}px)`;
+x.drawImage(small, 0, 0, w, h);
+x.filter = 'none';
+}
+else
+softDraw(x, small, 0, 0, w, h, r);
+}
+function glow(x, base, w, h, amt, t, r, tint) {
+const bp = brightPass(base, t);
+if (tint) {
+const bx = bp.getContext('2d');
+bx.globalCompositeOperation = 'multiply';
+bx.fillStyle = tint;
+bx.fillRect(0, 0, bp.width, bp.height);
+}
+x.save();
+x.globalCompositeOperation = 'screen';
+x.globalAlpha = Math.min(1, amt);
+blurUp(x, bp, w, h, r);
+x.globalAlpha = Math.min(1, amt * 0.7);
+blurUp(x, bp, w, h, r * 2.6);
+x.restore();
+}
+function applyFx(c, fx, u) {
+const w = c.width, h = c.height, m = Math.min(w, h), x = c.getContext('2d');
+if (fx.chroma) {
+const k = fx.chroma / 100 * 0.022, out = mkc(w, h), ox = out.getContext('2d');
+ox.fillStyle = '#000';
+ox.fillRect(0, 0, w, h);
+ox.globalCompositeOperation = 'lighter';
+for (const [col, s] of [['#f00', 1 + 2 * k], ['#0f0', 1 + k], ['#00f', 1]]) {
+const t = mkc(w, h), tx = t.getContext('2d');
+tx.drawImage(c, w / 2 - w * s / 2, h / 2 - h * s / 2, w * s, h * s);
+tx.globalCompositeOperation = 'multiply';
+tx.fillStyle = col;
+tx.fillRect(0, 0, w, h);
+ox.drawImage(t, 0, 0);
+}
+x.clearRect(0, 0, w, h);
+x.drawImage(out, 0, 0);
+}
+if (fx.prism) {
+const g = mkc(w, h), gx = g.getContext('2d'), axis = w * 0.3;
+gx.save();
+gx.translate(axis * 2, h * 0.02);
+gx.scale(-1, 1);
+gx.drawImage(c, 0, 0, w, h);
+gx.restore();
+gx.globalCompositeOperation = 'destination-over';
+gx.drawImage(c, 0, 0);
+gx.globalCompositeOperation = 'source-over';
+const rb = gx.createLinearGradient(0, 0, w * 0.6, h * 0.25);
+['#ff3b3b', '#ffb13b', '#fff03b', '#3bff7a', '#3bc8ff', '#8a3bff'].forEach((col, i, a) => rb.addColorStop(i / (a.length - 1), col));
+gx.globalCompositeOperation = 'soft-light';
+gx.globalAlpha = 0.9;
+gx.fillStyle = rb;
+gx.fillRect(0, 0, w, h);
+gx.globalAlpha = 1;
+gx.globalCompositeOperation = 'destination-in';
+const mask = gx.createLinearGradient(0, 0, w * 0.62, 0);
+mask.addColorStop(0, 'rgba(0,0,0,.95)');
+mask.addColorStop(.4, 'rgba(0,0,0,.5)');
+mask.addColorStop(1, 'rgba(0,0,0,0)');
+gx.fillStyle = mask;
+gx.fillRect(0, 0, w, h);
+x.save();
+x.globalCompositeOperation = 'screen';
+x.globalAlpha = Math.min(1, fx.prism / 100 * 0.95);
+if (CANVAS_FILTER) {
+x.filter = `blur(${(m * 0.004).toFixed(1)}px)`;
+}
+x.drawImage(g, 0, 0);
+x.filter = 'none';
+x.restore();
+}
+if (fx.hal)
+glow(x, c, w, h, fx.hal / 100 * 1.7, 0.55, m * 0.022, 'rgb(255,55,18)');
+if (fx.bloom)
+glow(x, c, w, h, fx.bloom / 100 * 0.9, 0.5, m * 0.035, null);
+if (fx.fade) {
+const f = Math.round(fx.fade / 100 * 75);
+x.save();
+x.globalCompositeOperation = 'screen';
+x.fillStyle = `rgb(${f},${Math.round(f * .94)},${Math.round(f * .86)})`;
+x.fillRect(0, 0, w, h);
+x.globalCompositeOperation = 'saturation';
+x.globalAlpha = fx.fade / 100 * 0.3;
+x.fillStyle = '#808080';
+x.fillRect(0, 0, w, h);
+x.restore();
+}
+if (fx.warm) {
+x.save();
+x.globalCompositeOperation = 'soft-light';
+x.globalAlpha = Math.abs(fx.warm) / 100 * 0.55;
+x.fillStyle = fx.warm > 0 ? 'rgb(255,145,50)' : 'rgb(50,140,255)';
+x.fillRect(0, 0, w, h);
+x.restore();
+}
+if (fx.grain) {
+const pat = x.createPattern(tile('m'), 'repeat'), sc = Math.max(1, 0.9 * u);
+pat.setTransform(new DOMMatrix().scale(sc, sc));
+x.save();
+x.globalCompositeOperation = 'overlay';
+x.globalAlpha = fx.grain / 100 * 0.65;
+x.fillStyle = pat;
+x.fillRect(0, 0, w, h);
+x.restore();
+}
+}
+const fxCache = new Map();
+function fxFrame(img, f, nd, u, preview) {
+const sig = [Math.ceil(f.w), Math.ceil(f.h), f.x, f.y, nd.photo, nd.s, nd.ox, nd.oy, nd.flip, JSON.stringify(nd.fx)].join('|');
+if (preview) {
+const hit = fxCache.get(nd.id);
+if (hit && hit.sig === sig)
+return hit.c;
+}
+const c = mkc(f.w, f.h), x = c.getContext('2d');
+const gm = coverGeom(img, f, nd);
+x.imageSmoothingQuality = 'high';
+x.translate(-f.x, -f.y);
+if (nd.flip) {
+x.translate(gm.x + gm.dw / 2, 0);
+x.scale(-1, 1);
+x.drawImage(img, -gm.dw / 2, gm.y, gm.dw, gm.dh);
+}
+else
+x.drawImage(img, gm.x, gm.y, gm.dw, gm.dh);
+x.setTransform(1, 0, 0, 1, 0, 0);
+applyFx(c, nd.fx, u);
+if (preview)
+fxCache.set(nd.id, { sig, c });
+return c;
+}
 function render(c, W, H, preview, offX = 0) {
 const u = unit(W);
 c.save();
@@ -311,12 +469,18 @@ c.drawImage(bgLayer(W, H, offX, rw, preview), offX, 0);
 }
 const { frames } = computeLayout(W, H);
 const rad = S.radius * u, bw = S.border * u;
+const vis0 = offX, vis1 = offX + (preview ? W : W / slidesN());
 for (const f of frames) {
 const nd = f.node, img = nd.photo && images.get(nd.photo);
+if (!preview && (f.x + f.w < vis0 - 2 || f.x > vis1 + 2))
+continue;
 c.save();
 rr(c, f.x, f.y, f.w, f.h, rad);
 c.clip();
-if (img && img.complete && img.naturalWidth) {
+if (img && img.complete && img.naturalWidth && fxOn(nd.fx)) {
+c.drawImage(fxFrame(img, f, nd, u, preview), f.x, f.y);
+}
+else if (img && img.complete && img.naturalWidth) {
 const gm = coverGeom(img, f, nd);
 c.imageSmoothingQuality = 'high';
 if (nd.flip) {
@@ -577,7 +741,7 @@ if (swapMode) {
 if (f && swapFrom && f.node.id !== swapFrom) {
 const a = findNode(S.tree, swapFrom), b = f.node;
 const before = snap();
-for (const k of ['photo', 's', 'ox', 'oy', 'flip']) {
+for (const k of ['photo', 's', 'ox', 'oy', 'flip', 'fx']) {
 const t = a[k];
 a[k] = b[k];
 b[k] = t;
@@ -706,6 +870,8 @@ syncAll();
 function showTab(id) {
 document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === id));
 document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== id);
+if (id === 'p-fx')
+syncFx();
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.p)));
 function buildTemplates() {
@@ -756,7 +922,7 @@ const before = snap();
 const old = leaves(S.tree).filter(l => l.photo);
 const nl = leaves(t);
 old.forEach((o, i) => { if (nl[i])
-Object.assign(nl[i], { photo: o.photo, s: o.s, ox: o.ox, oy: o.oy, flip: o.flip }); });
+Object.assign(nl[i], { photo: o.photo, s: o.s, ox: o.ox, oy: o.oy, flip: o.flip, fx: o.fx || null }); });
 S.tree = t;
 S.tpl = tpl;
 sel = null;
@@ -800,7 +966,7 @@ return;
 mutate(() => { const p = findParent(S.tree, nd.id); const sib = p.a.id === nd.id ? p.b : p.a; replaceNode(p.id, sib); sel = null; S.tpl = -1; });
 };
 $('#aClear').onclick = () => { const nd = selNode(); if (nd && nd.photo)
-mutate(() => { nd.photo = null; nd.s = 1; nd.ox = nd.oy = 0; nd.flip = false; }); };
+mutate(() => { nd.photo = null; nd.s = 1; nd.ox = nd.oy = 0; nd.flip = false; nd.fx = null; }); };
 $('#aFit').onclick = () => { const nd = selNode(); if (nd && nd.photo)
 mutate(() => { nd.s = 1; nd.ox = nd.oy = 0; }); };
 $('#aFlip').onclick = () => { const nd = selNode(); if (nd && nd.photo)
@@ -829,6 +995,102 @@ $('#' + id).disabled = !has;
 $('#aDel').disabled = S.tree.id === nd.id && !has;
 $('#aSwap').disabled = leaves(S.tree).length < 2;
 }
+const _syncFrame = syncFrame;
+syncFrame = function () { _syncFrame(); syncFx(); };
+const PFX = {
+none: { name: 'None' },
+film: { name: 'Film', grain: 45, hal: 20, fade: 25, warm: 18 },
+halation: { name: 'Halation', hal: 75, grain: 15, warm: 8 },
+bloom: { name: 'Bloom', bloom: 65 },
+dreamy: { name: 'Dreamy', bloom: 45, hal: 25, fade: 20, warm: 10 },
+prism: { name: 'Prism', prism: 70, chroma: 20 },
+chroma: { name: 'Chroma', chroma: 65 },
+cinema: { name: 'Cinema', fade: 15, warm: -25, grain: 20, chroma: 10 },
+};
+const pfxVals = (id) => { const { name, ...v } = PFX[id]; return { ...FX0, ...v, id }; };
+const xSliders = [['xGrain', 'grain', 'yGrain'], ['xHal', 'hal', 'yHal'], ['xBloom', 'bloom', 'yBloom'], ['xPrism', 'prism', 'yPrism'], ['xChroma', 'chroma', 'yChroma'], ['xFade', 'fade', 'yFade'], ['xWarm', 'warm', 'yWarm']];
+let xBefore = null;
+for (const [sid, key] of xSliders) {
+const el = $('#' + sid);
+el.addEventListener('pointerdown', () => { xBefore = snap(); });
+el.addEventListener('input', () => {
+const nd = selNode();
+if (!nd || !nd.photo)
+return;
+if (!xBefore)
+xBefore = snap();
+nd.fx = { ...FX0, ...(nd.fx || {}), [key]: +el.value, id: null };
+syncFx();
+draw();
+});
+el.addEventListener('change', () => { if (xBefore && xBefore !== snap())
+pushUndo(xBefore); xBefore = null; });
+}
+function buildPfx() {
+const row = $('#pfxRow');
+row.textContent = '';
+for (const [id, f] of Object.entries(PFX)) {
+const b = document.createElement('button');
+b.dataset.fx = id;
+const c = document.createElement('canvas');
+c.width = c.height = 112;
+const l = document.createElement('span');
+l.textContent = f.name;
+b.append(c, l);
+b.onclick = () => { const nd = selNode(); if (nd && nd.photo)
+mutate(() => { nd.fx = id === 'none' ? null : pfxVals(id); }); };
+row.appendChild(b);
+}
+}
+let pfxThumbFor = '';
+function drawPfxThumbs(nd) {
+const img = images.get(nd.photo), key = nd.photo + '|' + nd.flip;
+if (!img || pfxThumbFor === key)
+return;
+pfxThumbFor = key;
+const f = { x: 0, y: 0, w: 112, h: 112 }, base = { s: 1, ox: 0, oy: 0, flip: nd.flip };
+document.querySelectorAll('#pfxRow button').forEach(b => {
+const c = b.querySelector('canvas'), x = c.getContext('2d'), id = b.dataset.fx;
+const t = { ...base, photo: nd.photo, fx: id === 'none' ? null : pfxVals(id) };
+x.clearRect(0, 0, 112, 112);
+if (fxOn(t.fx))
+x.drawImage(fxFrame(img, f, t, 0.35, false), 0, 0);
+else {
+const gm = coverGeom(img, f, t);
+x.drawImage(img, gm.x, gm.y, gm.dw, gm.dh);
+}
+});
+}
+function syncFx() {
+const nd = selNode(), ok = !!(nd && nd.photo);
+$('#fxEmpty').hidden = ok;
+$('#fxTools').hidden = !ok;
+if (!ok)
+return;
+const fx = { ...FX0, ...(nd.fx || {}) };
+for (const [sid, key, oid] of xSliders) {
+const el = $('#' + sid);
+el.value = fx[key];
+$('#' + oid).textContent = fx[key];
+const lo = +el.min, hi = +el.max;
+el.style.setProperty('--p', ((fx[key] - lo) / (hi - lo) * 100) + '%');
+}
+const cur = fxOn(nd.fx) ? nd.fx.id : 'none';
+document.querySelectorAll('#pfxRow button').forEach(b => b.setAttribute('aria-pressed', b.dataset.fx === cur));
+if (!$('#p-fx').hidden)
+drawPfxThumbs(nd);
+}
+$('#fxAll').onclick = () => {
+const nd = selNode();
+if (!nd || !nd.photo)
+return;
+const fx = fxOn(nd.fx) ? { ...nd.fx } : null;
+mutate(() => { leaves(S.tree).forEach(l => { if (l.photo)
+l.fx = fx ? { ...fx } : null; }); });
+toast(fx ? 'Effect applied to all photos' : 'Effects removed from all photos');
+};
+$('#fxReset').onclick = () => { const nd = selNode(); if (nd && nd.photo && nd.fx)
+mutate(() => { nd.fx = null; }); };
 const sliders = [['sGap', 'gap', 'oGap'], ['sMargin', 'margin', 'oMargin'], ['sRadius', 'radius', 'oRadius'], ['sBorder', 'border', 'oBorder']];
 let slideBefore = null;
 for (const [sid, key, oid] of sliders) {
@@ -1233,6 +1495,7 @@ buildSwatches('#bdRow', BD, 'bd');
 buildSizes();
 buildCarousel();
 buildFx();
+buildPfx();
 syncAll();
 fit();
 buildTemplates();
