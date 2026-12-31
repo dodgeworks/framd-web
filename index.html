@@ -832,16 +832,34 @@ rr(c, f.x, f.y, f.w, f.h, rad);
 c.stroke();
 }
 c.restore();
-if (preview && (nd.id === sel || (swapMode && nd.id === swapFrom))) {
-const d = view.dpr;
+const editing = ['p-frame', 'p-fx', 'p-prism'].includes(curTab());
+if (preview && ((editing && nd.id === sel) || (swapMode && nd.id === swapFrom))) {
+const d = view.dpr, L = Math.min(f.w, f.h) * 0.12, i = 6 * d, x0 = f.x + i, y0 = f.y + i, x1 = f.x + f.w - i, y1 = f.y + f.h - i;
 c.save();
+c.lineCap = 'round';
+c.lineJoin = 'round';
+const path = () => {
+c.beginPath();
+c.moveTo(x0, y0 + L);
+c.lineTo(x0, y0);
+c.lineTo(x0 + L, y0);
+c.moveTo(x1 - L, y0);
+c.lineTo(x1, y0);
+c.lineTo(x1, y0 + L);
+c.moveTo(x1, y1 - L);
+c.lineTo(x1, y1);
+c.lineTo(x1 - L, y1);
+c.moveTo(x0 + L, y1);
+c.lineTo(x0, y1);
+c.lineTo(x0, y1 - L);
+};
 c.lineWidth = 6 * d;
-c.strokeStyle = 'rgba(0,0,0,.45)';
-rr(c, f.x + 3 * d, f.y + 3 * d, f.w - 6 * d, f.h - 6 * d, Math.max(0, rad - 3 * d));
+c.strokeStyle = 'rgba(0,0,0,.35)';
+path();
 c.stroke();
 c.lineWidth = 3 * d;
 c.strokeStyle = '#ffffff';
-rr(c, f.x + 3 * d, f.y + 3 * d, f.w - 6 * d, f.h - 6 * d, Math.max(0, rad - 3 * d));
+path();
 c.stroke();
 c.restore();
 }
@@ -1237,6 +1255,7 @@ if (id === 'p-fx')
 syncFx();
 if (id === 'p-prism')
 syncPr();
+draw();
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.p)));
 function buildTemplates() {
@@ -1572,7 +1591,7 @@ toast(pr ? 'Prism added to all photos' : 'Prism removed from all photos');
 };
 $('#prCenter').onclick = () => { const nd = selNode(); if (nd && prOn(nd.pr))
 mutate(() => { nd.pr = { ...nd.pr, x: 50, y: 50, rot: 0, size: 100 }; }); };
-const curTab = () => { const t = document.querySelector('.tab[aria-selected=true]'); return t ? t.dataset.p : ''; };
+function curTab() { const t = document.querySelector('.tab[aria-selected=true]'); return t ? t.dataset.p : ''; }
 const sliders = [['sGap', 'gap', 'oGap'], ['sMargin', 'margin', 'oMargin'], ['sRadius', 'radius', 'oRadius'], ['sBorder', 'border', 'oBorder']];
 let slideBefore = null;
 for (const [sid, key, oid] of sliders) {
